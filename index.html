@@ -1,0 +1,468 @@
+<title>خطوة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="صفحة عرض أعمال (بورتفوليو) لاستوديو يصمم مواقع هدية رقمية شخصية لكل مناسبة: السنة الجديدة، عيد الميلاد، الفالنتاين. فيها بطاقات لكل مناسبة مع معاينة تفاعلية حقيقية داخل إطار موبايل، وتصميم عربي دافئ بخط عربي مزخرف.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: hero + a grid of occasion cards, each opening a phone-frame interactive demo inline below it. Warm paper backdrop, deep wine accent, gold for "ready" states. */
+:root{
+  --bg:#f6f1ea; --surface:#fffdfa; --ink:#2b1620; --ink-soft:#6b5560; --line:#e7dccd;
+  --wine:#7a2340; --wine-2:#591730; --gold:#c69a3e; --gold-soft:#f1e3bd; --soft-rose:#f3dfe4;
+  --ready:#2c6e49; --soon:#9a8f7e;
+  --f-ar:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --f-disp:'Amiri','Cairo',serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b1317; --surface:#241a1f; --ink:#f3e9ec; --ink-soft:#c9b6bd; --line:#3a2b32;
+    --wine:#e3597c; --wine-2:#c23f66; --gold:#e2bc6c; --gold-soft:#3a2f1c; --soft-rose:#3a222a;
+    --ready:#5fbf86; --soon:#8a7d8f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1b1317; --surface:#241a1f; --ink:#f3e9ec; --ink-soft:#c9b6bd; --line:#3a2b32;
+  --wine:#e3597c; --wine-2:#c23f66; --gold:#e2bc6c; --gold-soft:#3a2f1c; --soft-rose:#3a222a;
+  --ready:#5fbf86; --soon:#8a7d8f;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font-family:var(--f-ar);
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));
+}
+.wrap{max-width:1040px; margin:0 auto}
+[hidden]{display:none!important}
+button{font-family:inherit}
+img,svg{max-width:100%}
+
+/* header */
+header{display:flex; align-items:center; justify-content:space-between; padding-block:22px 10px}
+.brand{display:flex; align-items:center; gap:10px; font-family:var(--f-disp); font-size:24px; font-weight:700; color:var(--wine)}
+.brand .dot{width:9px; height:9px; border-radius:50%; background:var(--gold)}
+.navline{font-size:13px; color:var(--ink-soft)}
+
+/* hero */
+.hero{
+  margin-top:calc(-1 * env(safe-area-inset-top, 0px)); padding-top:calc(env(safe-area-inset-top, 0px) + 1px);
+}
+.hero-inner{padding-block:28px 40px; text-align:center}
+.eyebrow{display:inline-block; font-size:12.5px; letter-spacing:1.5px; color:var(--wine); background:var(--soft-rose); padding:6px 16px; border-radius:30px; font-weight:700}
+.h1{font-family:var(--f-disp); font-size:clamp(34px,7vw,56px); line-height:1.25; margin:18px 0 10px; text-wrap:balance}
+.h1 em{font-style:normal; color:var(--wine)}
+.lead{max-width:54ch; margin:0 auto; color:var(--ink-soft); font-size:16.5px; line-height:1.9}
+
+.heroCta{display:inline-block; margin-top:22px; background:var(--wine); color:#fff; text-decoration:none; font-weight:800; font-size:15px; padding:12px 28px; border-radius:30px; box-shadow:0 8px 20px rgba(122,35,64,.25)}
+.heroCta:hover{background:var(--wine-2)}
+html{scroll-behavior:smooth}
+.copyBtn{border:0; background:var(--wine); color:#fff; font:700 11.5px var(--f-ar); padding:3px 11px; border-radius:20px; cursor:pointer; margin-inline-start:4px}
+.copyBtn:hover{background:var(--wine-2)}
+
+/* occasions grid */
+.section{padding-block:30px}
+.section h2{font-family:var(--f-disp); font-size:28px; margin:0 0 6px; text-align:center}
+.section .sub{text-align:center; color:var(--ink-soft); font-size:15px; margin:0 0 28px}
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:18px}
+.card{
+  background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:22px;
+  display:flex; flex-direction:column; min-width:0; box-shadow:0 10px 24px rgba(89,23,48,.06);
+}
+.cardTop{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+.cardIcon{width:52px; height:52px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:26px; flex:none}
+.cardIcon.ny{background:linear-gradient(160deg,#6d84d6,#3f4f9e)}
+.cardIcon.bd{background:linear-gradient(160deg,#e7a63f,#c9792a)}
+.cardIcon.vl{background:linear-gradient(160deg,#e3597c,#a9254a)}
+.status{font-size:11.5px; font-weight:800; letter-spacing:.4px; padding:5px 11px; border-radius:30px; flex:none}
+.status.ready{color:#fff; background:var(--ready)}
+.status.soon{color:#fff; background:var(--soon)}
+.cardTitle{font-family:var(--f-disp); font-size:21px; margin:14px 0 4px}
+.cardDesc{color:var(--ink-soft); font-size:14px; line-height:1.75; margin:0 0 16px; min-height:44px}
+.cardActions{margin-top:auto; display:flex; gap:8px}
+.btn{flex:1; padding:11px 14px; border-radius:12px; border:0; cursor:pointer; font:700 14px var(--f-ar); text-align:center}
+.btn.primary{background:var(--wine); color:#fff}
+.btn.primary:hover{background:var(--wine-2)}
+.btn.ghost{background:transparent; color:var(--wine); border:1.5px solid var(--wine)}
+.btn.ghost:hover{background:var(--soft-rose)}
+a.btn{text-decoration:none; display:block}
+.waNote{font-size:12px; color:var(--ink-soft); text-align:center; margin:8px 0 0; min-height:0}
+.btn.disabled{background:var(--line); color:var(--ink-soft); cursor:not-allowed}
+.featList{list-style:none; margin:0 0 16px; padding:0; display:flex; flex-direction:column; gap:7px}
+.featList li{font-size:13px; color:var(--ink-soft); display:flex; gap:7px; align-items:center}
+.featList li::before{content:"✦"; color:var(--gold); font-size:11px}
+
+/* demo area */
+.demoArea{margin-top:16px; border-radius:28px; overflow:hidden; display:none}
+.demoArea.open{display:block; animation:rise .4s ease both}
+@keyframes rise{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+.demoBar{display:flex; align-items:center; justify-content:space-between; background:var(--wine-2); color:#fff; padding:11px 18px; font-size:13px}
+.demoBar button{background:none; border:0; color:#fff; opacity:.8; cursor:pointer; font-size:13px}
+.phone{
+  position:relative; background:radial-gradient(120% 160% at 50% 0%,#26262f,#0e0e13 72%); padding:34px 20px 30px; display:flex; justify-content:center; overflow:hidden;
+}
+.phone::before{content:""; position:absolute; top:-40%; left:50%; width:280px; height:280px; transform:translateX(-50%); border-radius:50%; background:radial-gradient(circle,color-mix(in srgb,var(--wine) 55%,transparent),transparent 70%); filter:blur(10px); opacity:.55; pointer-events:none}
+.phoneFrame{position:relative; z-index:1; display:block; width:min(100%,320px); line-height:0}
+.phoneFrame::before,.phoneFrame::after{content:""; position:absolute; right:-3px; width:3px; background:#3a3a46; border-radius:2px 0 0 2px}
+.phoneFrame::before{top:92px; height:46px}
+.phoneFrame::after{top:150px; height:70px}
+.phoneScreen{
+  width:100%; aspect-ratio:9/19.5; border-radius:46px; overflow:hidden; background:#000;
+  padding:10px;
+  box-shadow:
+    0 0 0 2px rgba(255,255,255,.08) inset,
+    0 0 0 10px #1c1c22,
+    0 0 0 11px #3a3a46,
+    0 30px 60px rgba(0,0,0,.6);
+  position:relative;
+}
+.phoneScreen::before{content:""; position:absolute; top:19px; left:50%; transform:translateX(-50%); width:34%; height:22px; background:#000; border-radius:20px; z-index:5; box-shadow:0 0 0 1.5px rgba(255,255,255,.06) inset}
+.phoneScreen::after{content:""; position:absolute; inset:10px; border-radius:36px; z-index:6; pointer-events:none; background:linear-gradient(165deg,rgba(255,255,255,.14),rgba(255,255,255,0) 28%)}
+.phoneScreen iframe{width:100%; height:100%; border:0; display:block; border-radius:32px}
+.demoPw{display:flex; justify-content:center; padding:12px 16px 0}
+.demoPw span{display:inline-flex; align-items:center; gap:6px; background:var(--soft-rose); color:var(--wine-2); font-size:12.5px; font-weight:700; padding:7px 16px; border-radius:30px; border:1px solid var(--line)}
+.demoPw code{direction:ltr; display:inline-block; background:rgba(0,0,0,.08); padding:1px 9px; border-radius:20px; font-family:inherit; letter-spacing:.5px}
+
+/* soon preview */
+.soonPreview{position:relative; border-radius:16px; overflow:hidden; height:150px; margin-top:16px; background:linear-gradient(160deg,var(--soft-rose),var(--bg))}
+.soonPreview .wire{position:absolute; inset:14px; border:1.5px dashed var(--line); border-radius:12px; display:flex; flex-direction:column; gap:8px; padding:14px}
+.soonPreview .wire i{display:block; height:8px; border-radius:4px; background:var(--line)}
+.soonPreview .wire i:nth-child(1){width:55%}
+.soonPreview .wire i:nth-child(2){width:80%}
+.soonPreview .wire i:nth-child(3){width:40%}
+.soonPreview .ribbon{position:absolute; top:12px; left:-32px; background:var(--soon); color:#fff; font-size:11px; font-weight:800; padding:4px 40px; transform:rotate(-38deg); box-shadow:0 2px 6px rgba(0,0,0,.2)}
+
+/* how it works */
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+@media (max-width:820px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:20px}
+.step .n{font-family:var(--f-disp); font-size:26px; color:var(--gold); font-weight:700}
+.step h3{margin:8px 0 6px; font-size:16px}
+.step p{margin:0; font-size:13.5px; color:var(--ink-soft); line-height:1.7}
+
+.priceBox{background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:28px 22px; text-align:center; max-width:560px; margin:0 auto}
+.priceBox h3{font-family:var(--f-disp); font-size:22px; margin:0 0 8px}
+.priceBox p{margin:0 0 18px; color:var(--ink-soft); font-size:14.5px; line-height:1.8}
+.priceBox .btn{display:inline-block; flex:none; padding:11px 30px}
+.footContact{margin:0 0 10px}
+.footContact a{color:var(--wine); font-weight:700; text-decoration:none}
+
+.quotes{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px}
+.quote{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:20px; margin:0}
+.quote p{margin:0 0 12px; font-size:14.5px; line-height:1.8}
+.quote cite{font-style:normal; font-size:13px; color:var(--wine); font-weight:700}
+
+.tried{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; max-width:640px; margin:0 auto}
+.chip{background:var(--surface); border:1px solid var(--line); border-radius:30px; padding:8px 18px; font-size:14px; font-weight:600; color:var(--ink)}
+
+footer{padding-block:30px 44px; text-align:center; color:var(--ink-soft); font-size:13px; border-top:1px solid var(--line); margin-top:20px}
+footer b{color:var(--wine)}
+
+@media (max-width:420px){
+  .card{padding:16px}
+  .phone{padding:28px 14px 24px}
+}
+.catTag{font-size:11px; font-weight:800; color:var(--wine); background:var(--soft-rose); padding:2px 9px; border-radius:999px; vertical-align:middle; margin-inline-start:6px}
+.subTypes{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 14px}
+.subLabel{font-size:12px; color:var(--ink-soft); font-weight:700}
+.subChip{font-size:12.5px; padding:5px 11px; border-radius:999px; border:1px dashed var(--line); color:var(--ink-soft); background:var(--bg)}
+.subChip.on{border:1px solid var(--wine); color:var(--wine); background:var(--soft-rose); font-weight:700}
+.subChip small{font-size:10.5px; opacity:.75; margin-inline-start:3px}
+.cardIcon.mm{background:linear-gradient(160deg,#e58aa8,#b4476e)}
+.cardIcon.bb{background:linear-gradient(160deg,#79b8e8,#e69bc0)}
+.cardIcon.gr{background:linear-gradient(160deg,#3d4a7a,#1f2850)}
+.filters{display:flex; justify-content:center; gap:8px; margin:0 0 22px; flex-wrap:wrap}
+.fBtn{font:inherit; font-size:14px; font-weight:700; padding:8px 18px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink-soft); cursor:pointer}
+.fBtn.on{background:var(--wine); border-color:var(--wine); color:#fff}
+.alsoFor{margin:0 0 12px; font-size:14px; font-weight:800; color:var(--wine); background:none; padding:0; border:0}
+.card[hidden]{display:none}
+@media (min-width:760px){
+  .card[data-demo="love"]{grid-column:span 2}
+  .card[data-demo="love"] .featList{display:grid; grid-template-columns:1fr 1fr; gap:7px 22px}
+  .card[data-demo="love"] .cardTitle{font-size:28px}
+}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold); outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="dot"></span>خطوة</div>
+    <div class="navline">استوديو مواقع الهدايا الشخصية</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">معاينة شغلنا</span>
+      <h1 class="h1">هدية رقمية لكل مناسبة<br><em>رومانسية</em></h1>
+      <p class="lead">بنصمم لكل مناسبة موقع هدية صغير وخاص — قفل بكلمة سر، رسالة، صور، ولوحة تحكم تقدر تعدّل بيها أي حاجة وقت ما تحب. جرّب المعاينات التفاعلية تحت بنفسك.</p>
+      <a class="heroCta" href="#occasions">ابدأ الآن ↓</a>
+    </div>
+  </section>
+
+  <section class="section" id="occasions">
+    <h2>المناسبات</h2>
+    <p class="sub">اضغط "جرّب المعاينة" وشوف التجربة زي ما هتوصل لحد ما تحبه بالظبط.</p>
+    <div class="filters" role="group" aria-label="تصفية المناسبات">
+      <button type="button" class="fBtn on" data-filter="all">الكل</button>
+      <button type="button" class="fBtn" data-filter="ready">جاهز</button>
+      <button type="button" class="fBtn" data-filter="soon">قريبًا</button>
+    </div>
+    <div class="grid" id="grid">
+
+      <article class="card" data-demo="love">
+        <div class="cardTop">
+          <div class="cardIcon vl">💌</div>
+          <span class="status ready">جاهز</span>
+        </div>
+        <h3 class="cardTitle">رسالة حب</h3>
+        <p class="cardDesc">ظرف بيتفتح بكلمة سر، وجواه رسالة حب، صور بتتقلب واحدة واحدة، أغنيتكوا المفضلة تشتغل لوحدها، وعداد "بقالنا سوا" بيتحدث كل ثانية.</p>
+        <p class="alsoFor">تنفع كمان لعيد الزواج وذكرى الخطوبة، بس بتغيّر الكلام والصور.</p>
+        <ul class="featList">
+          <li>رسالة حب مكتوبة بإيدك</li>
+          <li>تضيف صوركوا وتتقلب لوحدها</li>
+          <li>تحط أغنيتكوا المفضلة تشتغل مع الموقع</li>
+          <li>عداد وقت حقيقي "بقالنا سوا"</li>
+          <li>تايم لاين لأهم لحظاتكوا</li>
+          <li>صندوق يرد فيه عليك</li>
+          <li>لوحة تحكم كاملة تتحكم فيها وقت ما تحب</li>
+        </ul>
+        <div class="cardActions">
+          <button class="btn primary" data-open="love">جرّب المعاينة</button>
+          <a class="btn ghost" href="#" data-wa="أهلاً، عجبني موقع رسالة حب وعايز أطلبه.">اطلب نسختك</a>
+        </div>
+        <div class="demoArea" data-area="love">
+          <div class="demoBar"><span>معاينة تفاعلية — رسالة حب</span><button data-close="love">إغلاق ✕</button></div>
+          <div class="demoPw"><span>🔑 كلمة السر للتجربة: <code>love</code><button class="copyBtn" type="button" data-copy="love">نسخ</button></span></div>
+          <div class="phone"><div class="phoneFrame"><div class="phoneScreen"><iframe data-src="demos/love.html" title="معاينة رسالة حب" loading="lazy"></iframe></div></div></div>
+        </div>
+      </article>
+
+      <article class="card" data-demo="newyear">
+        <div class="cardTop">
+          <div class="cardIcon ny">🎄</div>
+          <span class="status ready">جاهز</span>
+        </div>
+        <h3 class="cardTitle">السنة الجديدة</h3>
+        <p class="cardDesc">قفل بكلمة سر، رسالة مع ثلج بينزل، شجرة بتتزين بصوركوا بالسحب، صور بولارويد بغطا تلج، وعداد "بقالنا سوا" بيتحدث كل ثانية.</p>
+        <ul class="featList">
+          <li>رسالة مع ثلج بينزل وزينة معلّقة</li>
+          <li>شجرة تفاعلية تتزين بصوركوا بالسحب</li>
+          <li>تضيف صوركوا بشكل بولارويد</li>
+          <li>عداد وقت حقيقي "بقالنا سوا"</li>
+          <li>تايم لاين لتواريخكوا المهمة</li>
+          <li>تاج هدايا معلّق بكلمات قصيرة منك</li>
+          <li>لوحة تحكم كاملة تتحكم فيها وقت ما تحب</li>
+        </ul>
+        <div class="cardActions">
+          <button class="btn primary" data-open="newyear">جرّب المعاينة</button>
+          <a class="btn ghost" href="#" data-wa="أهلاً، عجبني موقع السنة الجديدة وعايز أطلبه.">اطلب نسختك</a>
+        </div>
+        <div class="demoArea" data-area="newyear">
+          <div class="demoBar"><span>معاينة تفاعلية — السنة الجديدة</span><button data-close="newyear">إغلاق ✕</button></div>
+          <div class="demoPw"><span>🔑 كلمة السر للتجربة: <code>2027</code><button class="copyBtn" type="button" data-copy="2027">نسخ</button></span></div>
+          <div class="phone"><div class="phoneFrame"><div class="phoneScreen"><iframe data-src="demos/newyear.html" title="معاينة موقع السنة الجديدة" loading="lazy"></iframe></div></div></div>
+        </div>
+      </article>
+
+      <article class="card" data-demo="birthday">
+        <div class="cardTop">
+          <div class="cardIcon bd">🎂</div>
+          <span class="status ready">جاهز</span>
+        </div>
+        <h3 class="cardTitle">عيد الميلاد</h3>
+        <p class="cardDesc">قفل بكلمة سر، تورتة بشموع تطفيها فيطلع كونفيتي، بالونات أمنيات، صور بولارويد، وعداد لعيد الميلاد الجاي.</p>
+        <ul class="featList">
+          <li>تورتة بشموع على قد السن، تطفيها فتتعزف نغمة عيد الميلاد</li>
+          <li>بالونات بتتفرقع وتطلع أمنية من كتابتك</li>
+          <li>صور بولارويد تتقلب بالأسهم أو بالسحب</li>
+          <li>عداد حي لعيد الميلاد الجاي</li>
+          <li>رسالة من قلبك وصندوق يرد فيه عليك</li>
+          <li>نص يتغير لمذكر أو مؤنث حسب اللي بتهديه</li>
+          <li>لوحة تحكم كاملة تتحكم فيها وقت ما تحب</li>
+        </ul>
+        <div class="cardActions">
+          <button class="btn primary" data-open="birthday">جرّب المعاينة</button>
+          <a class="btn ghost" href="#" data-wa="أهلاً، عجبني موقع عيد الميلاد وعايز أطلبه.">اطلب نسختك</a>
+        </div>
+        <div class="demoArea" data-area="birthday">
+          <div class="demoBar"><span>معاينة تفاعلية — عيد الميلاد</span><button data-close="birthday">إغلاق ✕</button></div>
+          <div class="demoPw"><span>🔑 كلمة السر للتجربة: <code>birthday</code><button class="copyBtn" type="button" data-copy="birthday">نسخ</button></span></div>
+          <div class="phone"><div class="phoneFrame"><div class="phoneScreen"><iframe data-src="demos/birthday.html" title="معاينة موقع عيد الميلاد" loading="lazy"></iframe></div></div></div>
+        </div>
+      </article>
+
+      <article class="card" data-demo="mother">
+        <div class="cardTop">
+          <div class="cardIcon mm">🌷</div>
+          <span class="status soon">قريبًا</span>
+        </div>
+        <h3 class="cardTitle">عيد الأم</h3>
+        <p class="cardDesc">موقع هدية لعيد الأم برسالة شكر وصور وذكريات، بتصميم دافي وهادي.</p>
+        <div class="soonPreview"><span class="ribbon">قريبًا</span><div class="wire"><i></i><i></i><i></i></div></div>
+        <div class="cardActions" style="margin-top:16px">
+          <a class="btn ghost" href="#" data-wa="أهلاً، عايز أعرف لما موقع عيد الأم يجهز.">عرّفني لما يجهز</a>
+        </div>
+      </article>
+
+      <article class="card" data-demo="newborn">
+        <div class="cardTop">
+          <div class="cardIcon bb">🍼</div>
+          <span class="status soon">قريبًا</span>
+        </div>
+        <h3 class="cardTitle">مولود جديد</h3>
+        <p class="cardDesc">موقع ترحيب بالمولود بصور وأول لحظات. ثيم ولد أو بنت بتختاره من لوحة التحكم.</p>
+        <div class="subTypes"><span class="subChip on">ثيم ولد</span><span class="subChip on">ثيم بنت</span><span class="subLabel">من لوحة التحكم</span></div>
+        <div class="soonPreview"><span class="ribbon">قريبًا</span><div class="wire"><i></i><i></i><i></i></div></div>
+        <div class="cardActions" style="margin-top:16px">
+          <a class="btn ghost" href="#" data-wa="أهلاً، عايز أعرف لما موقع مولود جديد يجهز.">عرّفني لما يجهز</a>
+        </div>
+      </article>
+
+      <article class="card" data-demo="graduation">
+        <div class="cardTop">
+          <div class="cardIcon gr">🎓</div>
+          <span class="status soon">قريبًا</span>
+        </div>
+        <h3 class="cardTitle">رسالة تخرج</h3>
+        <p class="cardDesc">موقع هدية لمبروك التخرج برسالة فخر وصور رحلة الدراسة وعداد لأول يوم شغل.</p>
+        <div class="soonPreview"><span class="ribbon">قريبًا</span><div class="wire"><i></i><i></i><i></i></div></div>
+        <div class="cardActions" style="margin-top:16px">
+          <a class="btn ghost" href="#" data-wa="أهلاً، عايز أعرف لما موقع رسالة تخرج يجهز.">عرّفني لما يجهز</a>
+        </div>
+      </article>
+
+      <article class="card" data-demo="valentine">
+        <div class="cardTop">
+          <div class="cardIcon vl">💌</div>
+          <span class="status soon">قريبًا</span>
+        </div>
+        <h3 class="cardTitle">الفالنتاين</h3>
+        <p class="cardDesc">موقع هدية رومانسي للفالنتاين، بتصميم قلوب ووردي هادي ورسالة خاصة بيكم.</p>
+        <div class="soonPreview"><span class="ribbon">قريبًا</span><div class="wire"><i></i><i></i><i></i></div></div>
+        <div class="cardActions" style="margin-top:16px">
+          <a class="btn ghost" href="#" data-wa="أهلاً، عايز أعرف لما موقع الفالنتاين يجهز.">عرّفني لما يجهز</a>
+        </div>
+      </article>
+
+    </div>
+  <p class="waNote" id="waNote" hidden>بيانات التواصل هتتضاف قريبًا.</p>
+  </section>
+
+  <section class="section">
+    <h2>إزاي بتشتغل</h2>
+    <div class="steps">
+      <div class="step"><div class="n">١</div><h3>تختار المناسبة</h3><p>تختار الموقع اللي يناسب المناسبة من اللي عندنا جاهزين.</p></div>
+      <div class="step"><div class="n">٢</div><h3>تحط المحتوى بتاعك</h3><p>من لوحة التحكم تضيف الصور والنصوص والتواريخ والباسورد الخاص بيكم.</p></div>
+      <div class="step"><div class="n">٣</div><h3>تبعت الرابط</h3><p>رابط واحد بس — هو اللي بيشوف الهدية، وإنت اللي بتتحكم فيه وقت ما تحب.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>جرّبوها قبلك</h2>
+    <div class="tried"><span class="chip">حسين أشرف</span><span class="chip">عبد الرحمن حسين</span><span class="chip">عمر المصري</span><span class="chip">عمر</span><span class="chip">فاروق</span><span class="chip">سيد</span><span class="chip">محمد سيد</span><span class="chip">علي</span><span class="chip">أحمد الجلالي</span><span class="chip">عبد الرحمن</span></div>
+  </section>
+
+  <section class="section" id="quotesSec" hidden>
+    <h2>عملاء قالوا إيه</h2>
+    <div class="quotes" id="quotes"></div>
+  </section>
+
+  <section class="section">
+    <h2>الأسعار</h2>
+    <div class="priceBox">
+      <h3>السعر عند التواصل</h3>
+      <p>السعر بيتحدد حسب المناسبة وعدد الصور والإضافات اللي تحبها. كلمنا وهنديك عرض واضح قبل ما نبدأ.</p>
+      <a class="btn primary" href="#" data-wa="أهلاً، عايز أعرف الأسعار.">اطلب عرض سعر</a>
+    </div>
+  </section>
+
+  <footer><p class="footContact">للتواصل: <a href="#" data-wa="أهلاً، عايز أستفسر عن مواقع الهدايا.">واتساب</a></p>صُنعت بحب بواسطة <b>خطوة</b> — كل موقع ليه شخصيته الخاصة.</footer>
+</div>
+<script>
+(function(){
+  "use strict";
+  /* على الشاشات الضيقة: الديمو يتعرض بعرض 300px ويتصغّر بدل ما ينهار */
+  function fitPhone(area){
+    var scr = area.querySelector('.phoneScreen'), f = scr && scr.querySelector('iframe');
+    if (!f) return;
+    var w = scr.clientWidth - 20, hh = scr.clientHeight - 20, base = 300;
+    if (w > 0 && w < base){
+      var k = w / base;
+      f.style.cssText = 'position:absolute;left:10px;top:10px;width:' + base + 'px;height:' + (hh / k) + 'px;transform:scale(' + k + ');transform-origin:0 0;border-radius:' + (32 / k) + 'px';
+    } else { f.removeAttribute('style'); }
+  }
+  function fitAll(){ document.querySelectorAll('.demoArea.open').forEach(fitPhone); }
+  document.querySelectorAll('.fBtn').forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.getAttribute('data-filter');
+      document.querySelectorAll('.fBtn').forEach(function(x){ x.classList.toggle('on', x === b); });
+      document.querySelectorAll('#grid .card').forEach(function(c){
+        var st = c.querySelector('.status');
+        var ready = st && st.classList.contains('ready');
+        c.hidden = (f === 'ready' && !ready) || (f === 'soon' && ready);
+      });
+    });
+  });
+  window.addEventListener('resize', fitAll);
+  document.querySelectorAll('[data-open]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-open');
+      var area = document.querySelector('.demoArea[data-area="' + key + '"]');
+      if (!area) return;
+      var iframe = area.querySelector('iframe');
+      if (iframe && !iframe.src) iframe.src = iframe.getAttribute('data-src');
+      area.classList.add('open');
+      fitPhone(area);
+      area.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+  /* بيانات التواصل: حط رقم الواتساب بصيغة دولية بدون + (مثال: 9665XXXXXXXX) */
+  /* آراء العملاء: أضف آراء حقيقية فقط بالشكل { text: '...', name: '...' } والقسم هيظهر لوحده */
+  var TESTIMONIALS = [];
+  (function(){
+    if (!TESTIMONIALS.length) return;
+    var box = document.getElementById('quotes');
+    TESTIMONIALS.forEach(function(t){
+      var q = document.createElement('blockquote'); q.className = 'quote';
+      var p = document.createElement('p'); p.textContent = t.text;
+      var c = document.createElement('cite'); c.textContent = t.name;
+      q.appendChild(p); q.appendChild(c); box.appendChild(q);
+    });
+    document.getElementById('quotesSec').hidden = false;
+  })();
+  var CONTACT = { whatsapp: '96599887766' };
+  document.querySelectorAll('[data-wa]').forEach(function(a){
+    if (CONTACT.whatsapp) {
+      a.href = 'https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(a.getAttribute('data-wa'));
+      a.target = '_blank'; a.rel = 'noopener';
+    } else {
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        var n = document.getElementById('waNote'); n.hidden = false;
+      });
+    }
+  });
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var v = btn.getAttribute('data-copy');
+      function done(){ btn.textContent = 'تم ✓'; setTimeout(function(){ btn.textContent = 'نسخ'; }, 1500); }
+      function fallback(){
+        var t = document.createElement('textarea'); t.value = v; t.style.position='fixed'; t.style.opacity='0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch(e) {}
+        document.body.removeChild(t);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, fallback);
+      else fallback();
+    });
+  });
+  document.querySelectorAll('[data-close]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-close');
+      var area = document.querySelector('.demoArea[data-area="' + key + '"]');
+      if (!area) return;
+      area.classList.remove('open');
+    });
+  });
+})();
+</script>
