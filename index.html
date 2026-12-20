@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>خطوة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +32,7 @@
   color-scheme: dark;
 }
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
 body{
   margin:0; background:var(--bg); color:var(--ink); font-family:var(--f-ar);
   padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));
@@ -62,7 +68,7 @@ html{scroll-behavior:smooth}
 .section{padding-block:30px}
 .section h2{font-family:var(--f-disp); font-size:28px; margin:0 0 6px; text-align:center}
 .section .sub{text-align:center; color:var(--ink-soft); font-size:15px; margin:0 0 28px}
-.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:18px}
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:18px}
 .card{
   background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:22px;
   display:flex; flex-direction:column; min-width:0; box-shadow:0 10px 24px rgba(89,23,48,.06);
@@ -156,6 +162,17 @@ a.btn{text-decoration:none; display:block}
 footer{padding-block:30px 44px; text-align:center; color:var(--ink-soft); font-size:13px; border-top:1px solid var(--line); margin-top:20px}
 footer b{color:var(--wine)}
 
+@media (max-width:640px){
+  body{padding-left:max(14px, env(safe-area-inset-left,0px)); padding-right:max(14px, env(safe-area-inset-right,0px))}
+  .grid{grid-template-columns:1fr; gap:14px}
+  .hero-inner{padding-block:18px 30px}
+  .section h2{font-size:24px}
+  .section .sub{font-size:14px; margin-bottom:20px}
+  .cardActions{flex-wrap:wrap}
+  .cardActions .btn{flex:1 1 130px}
+  .featList{font-size:14.5px}
+  .phone{padding:24px 10px 22px}
+}
 @media (max-width:420px){
   .card{padding:16px}
   .phone{padding:28px 14px 24px}
@@ -182,6 +199,8 @@ footer b{color:var(--wine)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--gold); outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
 </style>
+</head>
+<body>
 <div class="wrap">
   <header>
     <div class="brand"><span class="dot"></span>خطوة</div>
@@ -464,3 +483,5 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold); outline-offs
   });
 })();
 </script>
+</body>
+</html>

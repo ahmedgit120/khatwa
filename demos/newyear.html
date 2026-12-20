@@ -513,7 +513,7 @@ function mountGift(root, cfg){
   story.appendChild(ornaments());
   story.appendChild(h('section', { class: 'snowcard letter' }, [
     h('h2', { text: cfg.letterTitle }), letterP,
-    h('button', { class: 'moreBtn', type: 'button', text: gt(cfg, 'كمّلي ↓', 'كمّل ↓'), onclick: function(){ treeSec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } })
+    h('button', { class: 'moreBtn', type: 'button', text: gt(cfg, 'كمّلي ↓', 'كمّل ↓'), onclick: function(){ window.scrollTo({ top: treeSec.getBoundingClientRect().top + window.pageYOffset, behavior: 'smooth' }); } })
   ]));
 
   // tree

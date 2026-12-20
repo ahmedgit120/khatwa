@@ -420,7 +420,7 @@ function mountGift(root, cfg){
   story.appendChild(h('section', { class: 'card letter' }, [
     h('h2', { text: cfg.letterTitle }),
     h('p', { text: cfg.letter.join('\n') }),
-    h('button', { class: 'moreBtn', type: 'button', text: gt(cfg, 'كمّلي ↓', 'كمّل ↓'), onclick: function(){ cakeSec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } })
+    h('button', { class: 'moreBtn', type: 'button', text: gt(cfg, 'كمّلي ↓', 'كمّل ↓'), onclick: function(){ window.scrollTo({ top: cakeSec.getBoundingClientRect().top + window.pageYOffset, behavior: 'smooth' }); } })
   ]));
 
   // cake
