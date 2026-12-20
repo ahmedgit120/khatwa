@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>html{scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}</style>
 <title>هدية السنة الجديدة</title>
@@ -513,7 +513,7 @@ function mountGift(root, cfg){
   story.appendChild(ornaments());
   story.appendChild(h('section', { class: 'snowcard letter' }, [
     h('h2', { text: cfg.letterTitle }), letterP,
-    h('button', { class: 'moreBtn', type: 'button', text: gt(cfg, 'كمّلي ↓', 'كمّل ↓'), onclick: function(){ window.scrollTo({ top: treeSec.getBoundingClientRect().top + window.pageYOffset, behavior: 'smooth' }); } })
+    h('button', { class: 'moreBtn', type: 'button', text: gt(cfg, 'كمّلي ↓', 'كمّل ↓'), onclick: function(){ window.scrollTo({ top: treeSec.getBoundingClientRect().top + window.pageYOffset - 64, behavior: 'smooth' }); } })
   ]));
 
   // tree
@@ -530,7 +530,7 @@ function mountGift(root, cfg){
   treeSec.appendChild(stage);
   var wrap = h('div', { class: 'giftWrap' });
   wrap.appendChild(h('div', { html: giftSvgBack() }).firstChild);
-  var items = h('div', { class: 'giftItems' });
+  var items = h('div', { class: 'giftItems', tabindex: '0', role: 'group', 'aria-label': 'الهدايا' });
   wrap.appendChild(items);
   var front = h('div', { html: giftSvgFront() }).firstChild; front.classList.add('giftFront');
   wrap.appendChild(front);
