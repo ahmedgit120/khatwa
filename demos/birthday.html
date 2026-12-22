@@ -143,6 +143,95 @@ button,input,textarea,select{font-family:inherit}
 .relight{display:block; margin:14px auto 0; padding:10px 18px; border:0; border-radius:999px; background:rgba(255,255,255,.16); color:#fff; font:inherit; cursor:pointer}
 .relight:focus-visible{outline:3px solid var(--gold); outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+/* ===== dashboard v2 ===== */
+.dx{padding:18px 14px 96px}
+.dx .dashHead{align-items:flex-start; flex-wrap:wrap}
+.dxHeadBtns{display:flex; gap:8px; flex-wrap:wrap}
+.dxHeadBtns .btn{text-decoration:none; display:inline-flex; align-items:center; min-height:44px}
+.dx .btn{min-height:44px}
+.dxGroup{border:1.5px solid #ece8f3; border-radius:16px; padding:0; margin-top:12px; background:#fff; overflow:hidden}
+.dx details.dxGroup{border-top:1.5px solid #ece8f3; padding:0}
+.dxGroup[open]{border-color:#d9cfe6; box-shadow:0 6px 16px rgba(91,29,107,.08)}
+.dxGroup>summary{list-style:none; display:flex; align-items:center; gap:10px; padding:14px; min-height:56px; cursor:pointer; font-size:16px}
+.dxGroup>summary::-webkit-details-marker{display:none}
+.dxGroup>summary::after{content:"‹"; margin-inline-start:auto; font-size:20px; color:#8a7a9a; transition:transform .2s}
+.dxGroup[open]>summary::after{transform:rotate(-90deg)}
+.dxIco{width:38px; height:38px; border-radius:12px; background:#f6effb; display:flex; align-items:center; justify-content:center; font-size:20px; flex:none}
+.dxTtl{font-weight:800; color:var(--plum)}
+.dxSum{font-size:12.5px; font-weight:700; color:#7a5a86; background:#f6effb; border-radius:20px; padding:2px 10px}
+.dxSum:empty{display:none}
+.dxBody{padding:2px 14px 18px}
+.dxLbl{font-size:13px; font-weight:700; color:#5b5368; margin:16px 0 6px}
+.dx input[type=text],.dx input[type=password],.dx input[type=date],.dx textarea{min-height:44px}
+.dx input:focus-visible,.dx textarea:focus-visible,.dx button:focus-visible,.dx a:focus-visible,.dx summary:focus-visible{outline:3px solid #6bb6ff; outline-offset:2px}
+.dxRadios{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.dxRadio{position:relative; display:block; margin:0!important; cursor:pointer}
+.dxRadio input{position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer}
+.dxRadioIn{display:flex; flex-direction:column; align-items:center; gap:2px; text-align:center; padding:14px 8px; border:2px solid #ddd6e8; border-radius:14px; background:#fff; min-height:104px; transition:border-color .15s, background .15s}
+.dxRadioEmo{font-size:28px; line-height:1.2}
+.dxRadioIn strong{font-size:16px; color:#2b2236}
+.dxRadioIn small{font-size:11.5px; color:#6c6279; line-height:1.5; font-weight:500}
+.dxRadio input:checked+.dxRadioIn{border-color:var(--coral); background:#fff1f3; box-shadow:0 0 0 3px rgba(255,93,115,.18)}
+.dxRadio input:focus-visible+.dxRadioIn{outline:3px solid #6bb6ff; outline-offset:2px}
+.dxInfo{margin-top:10px; padding:12px 14px; border-radius:12px; background:#eef8f3; border:1.5px solid #cfe8da; color:#1f4a35; font-size:13.5px; line-height:1.9}
+.dxInfo.warn{background:#fff7e6; border-color:#f1dba8; color:#6b4b05}
+.dxHero{display:flex; align-items:center; gap:14px; padding:14px; border-radius:16px; background:linear-gradient(160deg,#5b1d6b,#2a1146); color:#fff}
+.dxDisc{width:84px; height:84px; border-radius:50%; object-fit:cover; flex:none; border:4px solid #fff; box-shadow:0 0 0 3px var(--coral)}
+.dxDisc.empty{display:flex; align-items:center; justify-content:center; font-size:38px; background:#fff1f3}
+.dxHeroTxt{min-width:0}
+.dxHeroT{font-family:var(--f-script); color:#ffc94d; font-size:22px; line-height:1.3; overflow-wrap:anywhere}
+.dxHeroN{font-family:var(--f-disp); font-size:20px; overflow-wrap:anywhere}
+.dxHeroS{font-size:12.5px; color:#e6d3f0; overflow-wrap:anywhere}
+.dx .btn:disabled{opacity:.45; cursor:default}
+.storyAv{width:96px; height:96px; margin:14px auto 0}
+.dxRow{display:flex; gap:8px; margin-top:8px; flex-wrap:wrap}
+.dxDrop{display:flex; flex-direction:column; align-items:center; gap:4px; width:100%; margin-top:12px; padding:18px 12px; border:2px dashed #c9b9dc; border-radius:16px; background:#faf6fd; color:#5b1d6b; cursor:pointer; font:inherit; min-height:96px}
+.dxDrop strong{font-size:15px}
+.dxDrop small{font-size:12px; color:#7a6a8a}
+.dxDrop:hover,.dxDrop.over{border-color:var(--coral); background:#fff1f3}
+.dxDrop:disabled{opacity:.6; cursor:progress}
+.dxDropIco{font-size:26px}
+.dxUpSt{font-size:13px; margin-top:8px; min-height:1px; color:#5b5368}
+.dxUpSt.good{color:#1f6b45; font-weight:700}
+.dxUpSt.bad{color:#a11b2c; font-weight:700}
+.dxList{display:flex; flex-direction:column; gap:8px}
+.dxRowItem{display:flex; align-items:center; gap:10px; padding:10px; border:1.5px solid #ece8f3; border-radius:14px; background:#fdfbff}
+.dxNum{flex:none; width:26px; height:26px; border-radius:50%; background:#5b1d6b; color:#fff; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center}
+.dxBal{flex:none; width:34px; height:40px; border-radius:50% 50% 48% 48%; color:#fff; font-size:14px; font-weight:800; display:flex; align-items:center; justify-content:center; text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.dxThumb{width:64px; height:80px; object-fit:cover; border-radius:8px; flex:none; border:3px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.dxCols{flex:1; min-width:0}
+.dxCols input{width:100%}
+.dxActs{flex:none; display:flex; flex-direction:column; gap:4px}
+.dxMini{width:40px; height:36px; border:1.5px solid #d8cfe2; background:#fff; color:#3a1747; border-radius:10px; cursor:pointer; font:700 16px var(--f-ar); line-height:1; padding:0}
+.dxMini:disabled{opacity:.35; cursor:default}
+.dxMini.del{color:#a11b2c; background:#fdeef0; border-color:#f1c9cf}
+.dxMini.wide{width:auto; padding:0 12px; font-size:13px}
+.dxEmpty{padding:16px; text-align:center; font-size:13px; color:#7a7086; border:1.5px dashed #ddd6e8; border-radius:14px; background:#fbf9fd}
+.dxAdd{margin-top:12px; width:100%}
+.dxCheck{display:flex!important; align-items:center; gap:10px; padding:12px; border:1.5px solid #ddd6e8; border-radius:12px; cursor:pointer; margin:14px 0 4px!important; min-height:48px}
+.dxCheck input{width:22px; height:22px; flex:none}
+.dxRepHead{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.dxReply{display:flex; align-items:flex-start; gap:10px; padding:12px; margin-top:8px; border:1.5px solid #ece8f3; border-radius:14px; background:#fffaf0}
+.dxReplyIn{flex:1; min-width:0}
+.dxReplyTxt{white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.8; font-size:14.5px}
+.dxReplyIn small{color:#7a7086}
+.dxBar{position:fixed; inset-inline:0; bottom:0; z-index:50; display:flex; align-items:center; gap:10px; justify-content:space-between; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.96); border-top:1.5px solid #ece8f3; box-shadow:0 -8px 20px rgba(0,0,0,.18); backdrop-filter:blur(6px); max-width:460px; margin-inline:auto}
+.dxSt{font-size:13px; color:#5b5368; min-width:0; overflow-wrap:anywhere}
+.dxSt.warn{color:#8a5a00; font-weight:700}
+.dxSt.good{color:#1f6b45; font-weight:700}
+.dxSt.bad{color:#a11b2c; font-weight:700}
+.dxSave{flex:none; padding-inline:20px}
+.dxSave:disabled{opacity:.6}
+@media (prefers-reduced-motion:reduce){.dxGroup>summary::after{transition:none}}
+
+.dxRowItem{flex-wrap:wrap}
+.dxCols{flex:1 1 130px}
+.dxActs{flex:1 1 100%; flex-direction:row; justify-content:flex-end; gap:6px; padding-top:8px; border-top:1px dashed #e4dcee}
+.dxMini{width:auto; min-width:44px; height:40px; padding:0 12px; font-size:14px}
+.dxPv{position:fixed; inset:0; z-index:100; background:rgba(20,8,30,.82); display:flex; align-items:center; justify-content:center; padding:10px}
+.dxPvBox{width:min(430px,100%); height:min(860px,100%); background:#fff; border-radius:22px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.dxPvHead{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; color:#3a1747; font-size:14px; border-bottom:1px solid #ece8f3}
+.dxPvFrame{flex:1; width:100%; border:0; background:#2a1146}
 </style>
 
 </head>
@@ -153,9 +242,11 @@ button,input,textarea,select{font-family:inherit}
 <script>
 (function(){
   var K='bday_preview_';
-  var seed={"theme": "birthday", "gender": "female", "secret": "birthday", "hint": "اللي بنقوله كل سنة 🎂", "heroTitle": "happy birthday", "name": "اسم حد يهمك", "heroSub": "النهاردة يومك إنتِ", "heroPhoto": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MDAgNTAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2EnIHgxPScwJyB5MT0nMCcgeDI9JzAnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAnIHN0b3AtY29sb3I9JyNmZjhmYWInLz48c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyM3YjJmZjcnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0nNDAwJyBoZWlnaHQ9JzUwMCcgZmlsbD0ndXJsKCNhKScvPjxjaXJjbGUgY3g9JzcwJyBjeT0nOTAnIHI9JzM0JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTgnLz48Y2lyY2xlIGN4PSczMzAnIGN5PScxNDAnIHI9JzQ2JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTQnLz48Y2lyY2xlIGN4PSczMDAnIGN5PSczODAnIHI9JzI4JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTYnLz48ZyBmaWxsPScjZmZmJyBvcGFjaXR5PScuOSc+PHJlY3QgeD0nMTMwJyB5PSczMDAnIHdpZHRoPScxNDAnIGhlaWdodD0nNzAnIHJ4PScxMCcvPjxyZWN0IHg9JzE1MCcgeT0nMjUwJyB3aWR0aD0nMTAwJyBoZWlnaHQ9JzU1JyByeD0nMTAnLz48cmVjdCB4PScxOTYnIHk9JzIxNScgd2lkdGg9JzgnIGhlaWdodD0nMzYnIHJ4PSczJy8+PC9nPjxjaXJjbGUgY3g9JzIwMCcgY3k9JzIwNScgcj0nOScgZmlsbD0nI2ZmZDE2NicvPjwvc3ZnPg==", "birthDate": "2002-01-30", "letterTitle": "كل سنة وإنتِ طيبة", "letter": ["النهاردة يوم مميز عشان فيه اتولد أحلى شخص في حياتي.", "بتمنالك سنة مليانة فرح وأحلام بتتحقق.", "ودايمًا أكون جنبك في كل لحظة حلوة."], "cakeTitle": "اطفي الشموع", "cakeHint": "دوسي على كل شمعة عشان تطفيها", "wishLine": "يارب أمنيتك تتحقق 🎉", "photosTitle": "ذكرياتنا", "photos": [{"id": "p1", "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MDAgNTAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2EnIHgxPScwJyB5MT0nMCcgeDI9JzAnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAnIHN0b3AtY29sb3I9JyNmZmIzNmInLz48c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyNmZjVkOGYnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0nNDAwJyBoZWlnaHQ9JzUwMCcgZmlsbD0ndXJsKCNhKScvPjxjaXJjbGUgY3g9JzcwJyBjeT0nOTAnIHI9JzM0JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTgnLz48Y2lyY2xlIGN4PSczMzAnIGN5PScxNDAnIHI9JzQ2JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTQnLz48Y2lyY2xlIGN4PSczMDAnIGN5PSczODAnIHI9JzI4JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTYnLz48ZyBmaWxsPScjZmZmJyBvcGFjaXR5PScuOSc+PHJlY3QgeD0nMTMwJyB5PSczMDAnIHdpZHRoPScxNDAnIGhlaWdodD0nNzAnIHJ4PScxMCcvPjxyZWN0IHg9JzE1MCcgeT0nMjUwJyB3aWR0aD0nMTAwJyBoZWlnaHQ9JzU1JyByeD0nMTAnLz48cmVjdCB4PScxOTYnIHk9JzIxNScgd2lkdGg9JzgnIGhlaWdodD0nMzYnIHJ4PSczJy8+PC9nPjxjaXJjbGUgY3g9JzIwMCcgY3k9JzIwNScgcj0nOScgZmlsbD0nI2ZmZDE2NicvPjwvc3ZnPg==", "caption": "أول تورتة سوا", "date": "٢٩ مايو ٢٠٢٤"}, {"id": "p2", "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MDAgNTAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2EnIHgxPScwJyB5MT0nMCcgeDI9JzAnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAnIHN0b3AtY29sb3I9JyM2YmQ2ZmYnLz48c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyM3YjJmZjcnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0nNDAwJyBoZWlnaHQ9JzUwMCcgZmlsbD0ndXJsKCNhKScvPjxjaXJjbGUgY3g9JzcwJyBjeT0nOTAnIHI9JzM0JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTgnLz48Y2lyY2xlIGN4PSczMzAnIGN5PScxNDAnIHI9JzQ2JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTQnLz48Y2lyY2xlIGN4PSczMDAnIGN5PSczODAnIHI9JzI4JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTYnLz48cGF0aCBkPSdNMjAwIDE3MGwyMiA1MiA1NiA1LTQzIDM3IDE0IDU1LTQ5LTMwLTQ5IDMwIDE0LTU1LTQzLTM3IDU2LTV6JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuOScvPjwvc3ZnPg==", "caption": "يوم لا يتنسي", "date": "١٠ أغسطس ٢٠٢٤"}, {"id": "p3", "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MDAgNTAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2EnIHgxPScwJyB5MT0nMCcgeDI9JzAnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAnIHN0b3AtY29sb3I9JyNmZmQxNjYnLz48c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyNlZjQ3NmYnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0nNDAwJyBoZWlnaHQ9JzUwMCcgZmlsbD0ndXJsKCNhKScvPjxjaXJjbGUgY3g9JzcwJyBjeT0nOTAnIHI9JzM0JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTgnLz48Y2lyY2xlIGN4PSczMzAnIGN5PScxNDAnIHI9JzQ2JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTQnLz48Y2lyY2xlIGN4PSczMDAnIGN5PSczODAnIHI9JzI4JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTYnLz48cGF0aCBkPSdNMjAwIDMzMGMtNzAtNTAtOTAtOTAtNjAtMTIyIDIyLTIyIDUwLTEyIDYwIDEwIDEwLTIyIDM4LTMyIDYwLTEwIDMwIDMyIDEwIDcyLTYwIDEyMnonIGZpbGw9JyNmZmYnIG9wYWNpdHk9Jy45Jy8+PC9zdmc+", "caption": "أحلى ضحكة", "date": "٣ مارس ٢٠٢٥"}, {"id": "p4", "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MDAgNTAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2EnIHgxPScwJyB5MT0nMCcgeDI9JzAnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAnIHN0b3AtY29sb3I9JyM3ZWU4YjAnLz48c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyMyYTlkOGYnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0nNDAwJyBoZWlnaHQ9JzUwMCcgZmlsbD0ndXJsKCNhKScvPjxjaXJjbGUgY3g9JzcwJyBjeT0nOTAnIHI9JzM0JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTgnLz48Y2lyY2xlIGN4PSczMzAnIGN5PScxNDAnIHI9JzQ2JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTQnLz48Y2lyY2xlIGN4PSczMDAnIGN5PSczODAnIHI9JzI4JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTYnLz48ZyBmaWxsPScjZmZmJyBvcGFjaXR5PScuOSc+PHJlY3QgeD0nMTMwJyB5PSczMDAnIHdpZHRoPScxNDAnIGhlaWdodD0nNzAnIHJ4PScxMCcvPjxyZWN0IHg9JzE1MCcgeT0nMjUwJyB3aWR0aD0nMTAwJyBoZWlnaHQ9JzU1JyByeD0nMTAnLz48cmVjdCB4PScxOTYnIHk9JzIxNScgd2lkdGg9JzgnIGhlaWdodD0nMzYnIHJ4PSczJy8+PC9nPjxjaXJjbGUgY3g9JzIwMCcgY3k9JzIwNScgcj0nOScgZmlsbD0nI2ZmZDE2NicvPjwvc3ZnPg==", "caption": "فاكرة اليوم ده؟", "date": "٢٢ يوليو ٢٠٢٥"}], "wishesTitle": "فرقعي البالونات", "wishesSub": "كل بالونة جواها أمنية ليكِ", "wishes": ["كل سنة وإنتِ أحلى", "يارب السنة دي تبقى أجمل سنة", "ضحكتك تفضل منورة", "تتحقق كل أحلامك", "دايمًا جنبك", "أجمل هدية إنك موجودة"], "countTitle": "لحد عيد ميلادك الجاي", "todayLine": "النهاردة عيد ميلادك 🎉", "finalLine": "كل سنة وإنتِ أغلى حاجة عندي 🎂", "replyEnabled": true, "replyTitle": "اكتبيلي رد"};
-  function get(k,d){try{var v=localStorage.getItem(K+k);return v?JSON.parse(v):d;}catch(e){return d;}}
-  function set(k,v){try{localStorage.setItem(K+k,JSON.stringify(v));}catch(e){}}
+  var seed={"theme": "birthday", "gender": "female", "secret": "birthday", "hint": "اللي بنقوله كل سنة 🎂", "heroTitle": "happy birthday", "name": "اسم حد يهمك", "heroSub": "النهاردة يومك إنتِ", "heroPhoto": "", "birthDate": "2002-01-30", "letterTitle": "كل سنة وإنتِ طيبة", "letter": ["النهاردة يوم مميز عشان فيه اتولد أحلى شخص في حياتي.", "بتمنالك سنة مليانة فرح وأحلام بتتحقق.", "ودايمًا أكون جنبك في كل لحظة حلوة."], "cakeTitle": "اطفي الشموع", "cakeHint": "دوسي على كل شمعة عشان تطفيها", "wishLine": "يارب أمنيتك تتحقق 🎉", "photosTitle": "ذكرياتنا", "photos": [{"id": "p1", "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MDAgNTAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2EnIHgxPScwJyB5MT0nMCcgeDI9JzAnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAnIHN0b3AtY29sb3I9JyNmZmIzNmInLz48c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyNmZjVkOGYnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0nNDAwJyBoZWlnaHQ9JzUwMCcgZmlsbD0ndXJsKCNhKScvPjxjaXJjbGUgY3g9JzcwJyBjeT0nOTAnIHI9JzM0JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTgnLz48Y2lyY2xlIGN4PSczMzAnIGN5PScxNDAnIHI9JzQ2JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTQnLz48Y2lyY2xlIGN4PSczMDAnIGN5PSczODAnIHI9JzI4JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTYnLz48ZyBmaWxsPScjZmZmJyBvcGFjaXR5PScuOSc+PHJlY3QgeD0nMTMwJyB5PSczMDAnIHdpZHRoPScxNDAnIGhlaWdodD0nNzAnIHJ4PScxMCcvPjxyZWN0IHg9JzE1MCcgeT0nMjUwJyB3aWR0aD0nMTAwJyBoZWlnaHQ9JzU1JyByeD0nMTAnLz48cmVjdCB4PScxOTYnIHk9JzIxNScgd2lkdGg9JzgnIGhlaWdodD0nMzYnIHJ4PSczJy8+PC9nPjxjaXJjbGUgY3g9JzIwMCcgY3k9JzIwNScgcj0nOScgZmlsbD0nI2ZmZDE2NicvPjwvc3ZnPg==", "caption": "أول تورتة سوا", "date": "٢٩ مايو ٢٠٢٤"}, {"id": "p2", "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MDAgNTAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2EnIHgxPScwJyB5MT0nMCcgeDI9JzAnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAnIHN0b3AtY29sb3I9JyM2YmQ2ZmYnLz48c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyM3YjJmZjcnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0nNDAwJyBoZWlnaHQ9JzUwMCcgZmlsbD0ndXJsKCNhKScvPjxjaXJjbGUgY3g9JzcwJyBjeT0nOTAnIHI9JzM0JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTgnLz48Y2lyY2xlIGN4PSczMzAnIGN5PScxNDAnIHI9JzQ2JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTQnLz48Y2lyY2xlIGN4PSczMDAnIGN5PSczODAnIHI9JzI4JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTYnLz48cGF0aCBkPSdNMjAwIDE3MGwyMiA1MiA1NiA1LTQzIDM3IDE0IDU1LTQ5LTMwLTQ5IDMwIDE0LTU1LTQzLTM3IDU2LTV6JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuOScvPjwvc3ZnPg==", "caption": "يوم لا يتنسي", "date": "١٠ أغسطس ٢٠٢٤"}, {"id": "p3", "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MDAgNTAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2EnIHgxPScwJyB5MT0nMCcgeDI9JzAnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAnIHN0b3AtY29sb3I9JyNmZmQxNjYnLz48c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyNlZjQ3NmYnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0nNDAwJyBoZWlnaHQ9JzUwMCcgZmlsbD0ndXJsKCNhKScvPjxjaXJjbGUgY3g9JzcwJyBjeT0nOTAnIHI9JzM0JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTgnLz48Y2lyY2xlIGN4PSczMzAnIGN5PScxNDAnIHI9JzQ2JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTQnLz48Y2lyY2xlIGN4PSczMDAnIGN5PSczODAnIHI9JzI4JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTYnLz48cGF0aCBkPSdNMjAwIDMzMGMtNzAtNTAtOTAtOTAtNjAtMTIyIDIyLTIyIDUwLTEyIDYwIDEwIDEwLTIyIDM4LTMyIDYwLTEwIDMwIDMyIDEwIDcyLTYwIDEyMnonIGZpbGw9JyNmZmYnIG9wYWNpdHk9Jy45Jy8+PC9zdmc+", "caption": "أحلى ضحكة", "date": "٣ مارس ٢٠٢٥"}, {"id": "p4", "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MDAgNTAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2EnIHgxPScwJyB5MT0nMCcgeDI9JzAnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAnIHN0b3AtY29sb3I9JyM3ZWU4YjAnLz48c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyMyYTlkOGYnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0nNDAwJyBoZWlnaHQ9JzUwMCcgZmlsbD0ndXJsKCNhKScvPjxjaXJjbGUgY3g9JzcwJyBjeT0nOTAnIHI9JzM0JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTgnLz48Y2lyY2xlIGN4PSczMzAnIGN5PScxNDAnIHI9JzQ2JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTQnLz48Y2lyY2xlIGN4PSczMDAnIGN5PSczODAnIHI9JzI4JyBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTYnLz48ZyBmaWxsPScjZmZmJyBvcGFjaXR5PScuOSc+PHJlY3QgeD0nMTMwJyB5PSczMDAnIHdpZHRoPScxNDAnIGhlaWdodD0nNzAnIHJ4PScxMCcvPjxyZWN0IHg9JzE1MCcgeT0nMjUwJyB3aWR0aD0nMTAwJyBoZWlnaHQ9JzU1JyByeD0nMTAnLz48cmVjdCB4PScxOTYnIHk9JzIxNScgd2lkdGg9JzgnIGhlaWdodD0nMzYnIHJ4PSczJy8+PC9nPjxjaXJjbGUgY3g9JzIwMCcgY3k9JzIwNScgcj0nOScgZmlsbD0nI2ZmZDE2NicvPjwvc3ZnPg==", "caption": "فاكرة اليوم ده؟", "date": "٢٢ يوليو ٢٠٢٥"}], "wishesTitle": "فرقعي البالونات", "wishesSub": "كل بالونة جواها أمنية ليكِ", "wishes": ["كل سنة وإنتِ أحلى", "يارب السنة دي تبقى أجمل سنة", "ضحكتك تفضل منورة", "تتحقق كل أحلامك", "دايمًا جنبك", "أجمل هدية إنك موجودة"], "countTitle": "لحد عيد ميلادك الجاي", "todayLine": "النهاردة عيد ميلادك 🎉", "finalLine": "كل سنة وإنتِ أغلى حاجة عندي 🎂", "replyEnabled": true, "replyTitle": "اكتبيلي رد"};
+  var mem={}; window.KHATWA_DEMO=true; window.__bdpw='demo123';
+  function get(k,d){ if(k in mem) return mem[k]; try{var v=localStorage.getItem(K+k);return v?JSON.parse(v):d;}catch(e){return d;}}
+  function set(k,v){ mem[k]=v; try{localStorage.setItem(K+k,JSON.stringify(v));}catch(e){}}
+  if(!get('auth',null)) set('auth','demo123');
   function J(o,s){return new Response(JSON.stringify(o),{status:s||200,headers:{'content-type':'application/json'}});}
   var real=window.fetch.bind(window);
   window.fetch=function(u,init){
@@ -246,12 +337,14 @@ function normalize(c){
 }
 
 var PW_KEY = 'bdaygift_pw';
-function savedPw(){ try{ return sessionStorage.getItem(PW_KEY) || ''; }catch(e){ return ''; } }
-function setSavedPw(v){ try{ sessionStorage.setItem(PW_KEY, v || ''); }catch(e){} }
+function savedPw(){ try{ var v = sessionStorage.getItem(PW_KEY); if (v) return v; }catch(e){} return window.__bdpw || ''; }
+function setSavedPw(v){ window.__bdpw = v || ''; try{ sessionStorage.setItem(PW_KEY, v || ''); }catch(e){} }
 
+function isDashPath(){ return /^\/dashboard\/?$/.test(location.pathname); }
 function loadCfg(){
   function seed(){ return fetch('/seed.json').then(function(r){ return r.ok ? r.json() : {}; }).then(normalize).catch(function(){ return normalize({}); }); }
-  return fetch('/api/config').then(function(r){ return r.json(); }).then(function(j){ return (j && j.cfg) ? normalize(j.cfg) : seed(); }).catch(seed);
+  var early = window.__cfgP; window.__cfgP = null;
+  return (early || fetch('/api/config')).then(function(r){ return r.json(); }).then(function(j){ return (j && j.cfg) ? normalize(j.cfg) : seed(); }).catch(seed);
 }
 function saveCfg(cfg){
   return fetch('/api/config', { method:'PUT', headers:{'content-type':'application/json','x-password':savedPw()}, body: JSON.stringify(cfg) })
@@ -263,7 +356,7 @@ function uploadMedia(file){
     var img = new Image(), reader = new FileReader();
     reader.onload = function(){
       img.onload = function(){
-        var max = 1100, w = img.width, hh = img.height;
+        var max = 900, w = img.width, hh = img.height;
         if (w > max || hh > max){ var sc = max / Math.max(w, hh); w = Math.round(w*sc); hh = Math.round(hh*sc); }
         var cv = document.createElement('canvas'); cv.width = w; cv.height = hh;
         cv.getContext('2d').drawImage(img, 0, 0, w, hh);
@@ -271,7 +364,7 @@ function uploadMedia(file){
           fetch('/api/media', { method:'POST', headers:{'content-type':'image/jpeg','x-password':savedPw()}, body: blob })
             .then(function(r){ if (!r.ok) return r.json().then(function(j){ throw new Error(j.error || 'upload_failed'); }); return r.json(); })
             .then(function(j){ resolve(j.url); }).catch(reject);
-        }, 'image/jpeg', .82);
+        }, 'image/jpeg', .8);
       };
       img.onerror = reject;
       img.src = reader.result;
@@ -382,7 +475,7 @@ function mountGift(root, cfg){
   } });
   var msg = h('div', { class: 'msg', role: 'status' });
   var hint = h('div', { class: 'hintTxt', hidden: '' }, ['تلميحة: ' + cfg.hint]);
-  var top = cfg.heroPhoto ? h('img', { class: 'avatar', src: cfg.heroPhoto, alt: '' }) : h('div', { html: clusterSvg() }).firstChild;
+  var top = cfg.heroPhoto ? h('img', { class: 'avatar', src: cfg.heroPhoto, alt: '', fetchpriority: 'high', decoding: 'async' }) : h('div', { html: clusterSvg() }).firstChild;
   var card = h('div', { class: 'card gateCard' }, [
     top,
     h('div', { class: 'script', text: cfg.heroTitle }),
@@ -415,6 +508,7 @@ function mountGift(root, cfg){
   var story = h('div', { class: 'story', hidden: '' });
   root.appendChild(story);
   story.appendChild(h('div', { html: buntingSvg() }).firstChild);
+  if (cfg.heroPhoto) story.appendChild(h('img', { class: 'avatar storyAv', src: cfg.heroPhoto, alt: '', loading: 'lazy', decoding: 'async' }));
 
   // letter
   story.appendChild(h('section', { class: 'card letter' }, [
@@ -469,7 +563,7 @@ function mountGift(root, cfg){
     var strip = h('div', { class: 'photos', tabindex: '0', 'aria-label': 'الصور' });
     cfg.photos.forEach(function(p, i){
       strip.appendChild(h('div', { class: 'pol', style: '--r:' + ((i % 3 - 1) * 2.4) + 'deg' }, [
-        h('img', { src: p.src, alt: p.caption || '' }),
+        h('img', { src: p.src, alt: p.caption || '', loading: 'lazy', decoding: 'async' }),
         h('p', { text: p.caption || '' })
       ]));
     });
@@ -551,168 +645,886 @@ function mountGift(root, cfg){
 }
 
 /* ================= DASHBOARD ================= */
-function mountDash(root, cfg){
-  root.innerHTML = '';
-  var dash = h('div', { class: 'dash' });
+function mountDash(root, cfg) {
+  root.innerHTML = "";
+  var dirty = false;
+  var dash = h("div", { class: "dash dx" });
   root.appendChild(dash);
-  dash.appendChild(h('div', { class: 'dashHead' }, [
-    h('h1', { text: 'لوحة التحكم' }),
-    h('button', { class: 'btn ghost', type: 'button', text: 'خروج', onclick: function(){ setSavedPw(''); location.hash = ''; location.reload(); } })
-  ]));
-  dash.appendChild(h('p', { class: 'help', text: 'عدّل اللي عايزه وبعدين دوس "حفظ" في آخر الصفحة. الرابط العادي هو الهدية.' }));
 
-  function group(title, open){
-    var d = h('details', open ? { open: '' } : {});
-    d.appendChild(h('summary', { text: title }));
-    dash.appendChild(d);
-    return d;
+  /* ---------- save bar state ---------- */
+  var saveSt = h("span", {
+    class: "dxSt",
+    role: "status",
+    "aria-live": "polite",
+    text: "كل حاجة محفوظة",
+  });
+  var saveBtn = h("button", {
+    class: "btn red dxSave",
+    type: "button",
+    text: "حفظ التعديلات",
+  });
+  function markDirty() {
+    if (!dirty) {
+      dirty = true;
+    }
+    saveSt.textContent = "فيه تعديلات لسه متحفظتش";
+    saveSt.className = "dxSt warn";
   }
-  function field(parent, label, value, onInput, multi, type){
-    var inp = h(multi ? 'textarea' : 'input', multi ? {} : { type: type || 'text' });
-    inp.value = value || '';
-    inp.addEventListener('input', function(){ onInput(inp.value); });
-    parent.appendChild(h('label', { text: label })); parent.appendChild(inp);
+  window.onbeforeunload = function () {
+    return dirty ? "فيه تعديلات لسه متحفظتش" : undefined;
+  };
+
+  /* ---------- header ---------- */
+  var giftUrl = isDashPath() ? location.origin + "/" : location.href.split("#")[0];
+  dash.appendChild(
+    h("div", { class: "dashHead" }, [
+      h("div", {}, [
+        h("h1", { text: "لوحة التحكم" }),
+        h("p", {
+          class: "help",
+          text: 'الأقسام مترتبة زي ما بتظهر في الهدية من فوق لتحت. عدّل وبعدها دوس "حفظ التعديلات".',
+        }),
+      ]),
+      h("div", { class: "dxHeadBtns" }, [
+        h("button", {
+          class: "btn ghost",
+          type: "button",
+          text: "👁 معاينة الهدية",
+          onclick: openPreview,
+        }),
+        h("button", {
+          class: "btn ghost",
+          type: "button",
+          text: "خروج",
+          onclick: function () {
+            if (dirty && !confirm("فيه تعديلات لسه متحفظتش. تخرج من غير حفظ؟"))
+              return;
+            window.onbeforeunload = null;
+            setSavedPw("");
+            if (isDashPath()) {
+              location.href = "/";
+            } else {
+              location.hash = "";
+              location.reload();
+            }
+          },
+        }),
+      ]),
+    ]),
+  );
+
+  /* ---------- building blocks ---------- */
+  var fidN = 0;
+  function fid() {
+    fidN++;
+    return "dx" + fidN;
+  }
+
+  function group(icon, title, open) {
+    var sum = h("span", { class: "dxSum" });
+    var d = h("details", { class: "dxGroup" });
+    if (open) d.setAttribute("open", "");
+    d.appendChild(
+      h("summary", {}, [
+        h("span", { class: "dxIco", "aria-hidden": "true", text: icon }),
+        h("span", { class: "dxTtl", text: title }),
+        sum,
+      ]),
+    );
+    var body = h("div", { class: "dxBody" });
+    d.appendChild(body);
+    dash.appendChild(d);
+    body.setSummary = function (t) {
+      sum.textContent = t || "";
+    };
+    return body;
+  }
+  function field(parent, label, value, onInput, multi, type, hintTxt) {
+    var id = fid();
+    var inp = h(
+      multi ? "textarea" : "input",
+      multi ? { id: id } : { id: id, type: type || "text" },
+    );
+    inp.value = value || "";
+    inp.addEventListener("input", function () {
+      onInput(inp.value);
+      markDirty();
+    });
+    parent.appendChild(h("label", { for: id, text: label }));
+    parent.appendChild(inp);
+    if (hintTxt) parent.appendChild(h("p", { class: "help", text: hintTxt }));
     return inp;
   }
-  function listEditor(parent, arr, renderItem, addBtnText, makeNew){
-    var box = h('div'); parent.appendChild(box);
-    function draw(){
-      box.innerHTML = '';
-      arr.forEach(function(it, idx){
-        var row = h('div', { class: 'item' });
-        renderItem(row, it, idx);
-        row.appendChild(h('button', { class: 'rm', type: 'button', text: '×', 'aria-label': 'حذف', onclick: function(){ arr.splice(idx, 1); draw(); } }));
-        box.appendChild(row);
+  function note(parent, text) {
+    var p = h("p", { class: "help", text: text });
+    parent.appendChild(p);
+    return p;
+  }
+
+  /* move helper: swaps neighbours in an array */
+  function mover(arr, i, d, redraw) {
+    return function () {
+      var j = i + d;
+      if (j < 0 || j >= arr.length) return;
+      var t = arr[i];
+      arr[i] = arr[j];
+      arr[j] = t;
+      markDirty();
+      redraw();
+    };
+  }
+  function actions(arr, i, redraw, delLabel) {
+    var up = h("button", { class: "dxMini", type: "button", "aria-label": "فوق", title: "فوق", text: "↑ فوق", onclick: mover(arr, i, -1, redraw) });
+    var dn = h("button", { class: "dxMini", type: "button", "aria-label": "تحت", title: "تحت", text: "↓ تحت", onclick: mover(arr, i, 1, redraw) });
+    up.disabled = i === 0;
+    dn.disabled = i === arr.length - 1;
+    return h("div", { class: "dxActs" }, [
+      up,
+      dn,
+      h("button", { class: "dxMini del", type: "button", "aria-label": delLabel || "حذف", title: "حذف", text: "✕ حذف", onclick: function () { arr.splice(i, 1); markDirty(); redraw(); } }),
+    ]);
+  }
+
+  /* drop zone + file picker; onUrl called for each uploaded image URL, in order */
+  function dropzone(parent, label, onUrl, multiple) {
+    var st = h("div", {
+      class: "dxUpSt",
+      role: "status",
+      "aria-live": "polite",
+    });
+    var fi = h("input", {
+      type: "file",
+      accept: "image/*",
+      hidden: "",
+      "aria-label": label,
+    });
+    if (multiple) fi.setAttribute("multiple", "");
+    var zone = h("button", { class: "dxDrop", type: "button" }, [
+      h("span", { class: "dxDropIco", "aria-hidden": "true", text: "📷" }),
+      h("strong", { text: label }),
+      h("small", {
+        text: multiple
+          ? "دوس هنا أو اسحب الصور وسيبها (ممكن أكتر من واحدة)"
+          : "دوس هنا أو اسحب الصورة وسيبها",
+      }),
+    ]);
+    function run(files) {
+      files = files.filter(function (f) {
+        return (
+          /^image\//.test(f.type) ||
+          /\.(jpe?g|png|webp|gif|heic)$/i.test(f.name)
+        );
+      });
+      if (!multiple) files = files.slice(0, 1);
+      if (!files.length) {
+        st.textContent = "ده مش ملف صورة.";
+        st.className = "dxUpSt bad";
+        return;
+      }
+      var p = Promise.resolve(),
+        failed = [],
+        done = 0;
+      zone.disabled = true;
+      files.forEach(function (f, i) {
+        p = p
+          .then(function () {
+            st.className = "dxUpSt";
+            st.textContent =
+              "بيرفع " +
+              arDigits(i + 1) +
+              " من " +
+              arDigits(files.length) +
+              "…";
+            return uploadMedia(f)
+              .then(onUrl)
+              .then(function () {
+                done++;
+              });
+          })
+          .catch(function () {
+            failed.push(f.name);
+          });
+      });
+      p.then(function () {
+        zone.disabled = false;
+        fi.value = "";
+        if (failed.length) {
+          st.className = "dxUpSt bad";
+          st.textContent =
+            "اترفع " +
+            arDigits(done) +
+            " من " +
+            arDigits(files.length) +
+            ". ماترفعش: " +
+            failed.join("، ") +
+            " (جرّب تاني، أو حوّل الصورة لـ JPG)";
+        } else {
+          st.className = "dxUpSt good";
+          st.textContent = done ? "اترفعت ✅ ما تنساش تدوس حفظ" : "";
+        }
       });
     }
-    draw();
-    if (addBtnText) parent.appendChild(h('button', { class: 'btn', type: 'button', style: 'margin-top:10px', text: addBtnText, onclick: function(){ arr.push(makeNew()); draw(); } }));
-    return draw;
-  }
-  function uploader(parent, label, onUrl, multiple){
-    var st = h('div', { class: 'ok' });
-    var fi = h('input', { type: 'file', accept: 'image/*', style: 'margin-top:10px' });
-    if (multiple) fi.setAttribute('multiple', '');
-    fi.addEventListener('change', function(){
-      var files = Array.prototype.slice.call(fi.files || []);
-      var p = Promise.resolve(), failed = [], done = 0;
-      files.forEach(function(f, i){
-        p = p.then(function(){ st.textContent = 'بيرفع ' + (i + 1) + ' من ' + files.length + '...'; return uploadMedia(f).then(onUrl).then(function(){ done++; }); })
-             .catch(function(){ failed.push(f.name); });
-      });
-      p.then(function(){
-        fi.value = '';
-        st.textContent = failed.length
-          ? 'اترفع ' + done + ' من ' + files.length + '. ماترفعش: ' + failed.join('، ') + ' (جرّب تاني، أو حوّل الصورة لـ JPG)'
-          : (done ? 'اترفعت ✅' : '');
+    fi.addEventListener("change", function () {
+      run(Array.prototype.slice.call(fi.files || []));
+    });
+    zone.addEventListener("click", function () {
+      fi.click();
+    });
+    ["dragenter", "dragover"].forEach(function (ev) {
+      zone.addEventListener(ev, function (e) {
+        e.preventDefault();
+        zone.classList.add("over");
       });
     });
-    parent.appendChild(h('label', { text: label })); parent.appendChild(fi); parent.appendChild(st);
+    ["dragleave", "drop"].forEach(function (ev) {
+      zone.addEventListener(ev, function (e) {
+        e.preventDefault();
+        zone.classList.remove("over");
+      });
+    });
+    zone.addEventListener("drop", function (e) {
+      run(
+        Array.prototype.slice.call(
+          (e.dataTransfer && e.dataTransfer.files) || [],
+        ),
+      );
+    });
+    parent.appendChild(zone);
+    parent.appendChild(fi);
+    parent.appendChild(st);
   }
 
-  var g1 = group('القفل والبداية', true);
-  g1.appendChild(h('label', { text: 'الهدية دي لمين؟' }));
-  var genderSel = h('select', {}, [
-    h('option', { value: 'female', text: 'بنت (كلام الموقع هيبقى موجّه لبنت)' }),
-    h('option', { value: 'male', text: 'ولد (كلام الموقع هيبقى موجّه لولد)' })
-  ]);
-  genderSel.value = cfg.gender || 'female';
-  genderSel.addEventListener('change', function(){ cfg.gender = genderSel.value; });
-  g1.appendChild(genderSel);
-  g1.appendChild(h('p', { class: 'help', text: 'ده بيغيّر الكلمات الجاهزة زي "كمّل/كمّلي" و"افتح/افتحي". النصوص اللي بتكتبها انت بنفسك (زي الرسالة) لازم تظبط صيغتها بإيدك.' }));
-  field(g1, 'السر (اللي هي هتكتبه)', cfg.secret, function(v){ cfg.secret = v; });
-  field(g1, 'تلميحة السر', cfg.hint, function(v){ cfg.hint = v; });
-  field(g1, 'العنوان (بالإنجليزي أحسن)', cfg.heroTitle, function(v){ cfg.heroTitle = v; });
-  field(g1, 'الاسم', cfg.name, function(v){ cfg.name = v; });
-  field(g1, 'السطر الصغير تحته', cfg.heroSub, function(v){ cfg.heroSub = v; });
-  field(g1, 'تاريخ الميلاد (بيحدد عدد الشموع والعداد)', cfg.birthDate, function(v){ cfg.birthDate = v; }, false, 'date');
-  var heroPrev = h('img', { style: 'width:70px;height:70px;object-fit:cover;border-radius:50%;margin-top:8px', hidden: '' });
-  function showHero(){ if (cfg.heroPhoto){ heroPrev.src = cfg.heroPhoto; heroPrev.hidden = false; } else heroPrev.hidden = true; }
-  showHero();
-  uploader(g1, 'صورة دايرية فوق (اختياري، بدل البالونات)', function(u){ cfg.heroPhoto = u; showHero(); });
-  g1.appendChild(heroPrev);
-  g1.appendChild(h('button', { class: 'btn ghost', type: 'button', style: 'margin-top:8px', text: 'شيل الصورة', onclick: function(){ cfg.heroPhoto = ''; showHero(); } }));
+  /* ============ 1) about the recipient ============ */
+  var g0 = group("🎁", "عن صاحب الهدية (لمين وتاريخ الميلاد)", true);
 
-  var g2 = group('الرسالة');
-  field(g2, 'عنوان الرسالة', cfg.letterTitle, function(v){ cfg.letterTitle = v; });
-  field(g2, 'نص الرسالة', cfg.letter.join('\n'), function(v){ cfg.letter = v.split('\n'); }, true);
-
-  var g3 = group('التورتة');
-  field(g3, 'عنوان القسم', cfg.cakeTitle, function(v){ cfg.cakeTitle = v; });
-  field(g3, 'السطر تحت العنوان', cfg.cakeHint, function(v){ cfg.cakeHint = v; });
-  field(g3, 'الجملة اللي تظهر لما كل الشموع تتطفي', cfg.wishLine, function(v){ cfg.wishLine = v; });
-
-  var g4 = group('الصور');
-  field(g4, 'عنوان القسم', cfg.photosTitle, function(v){ cfg.photosTitle = v; });
-  var drawPh = listEditor(g4, cfg.photos, function(row, it){
-    row.appendChild(h('img', { src: it.src, alt: '' }));
-    var f = h('div', { class: 'fields' });
-    var c = h('input', { type: 'text', placeholder: 'الكلام تحت الصورة' }); c.value = it.caption || ''; c.addEventListener('input', function(){ it.caption = c.value; });
-    f.appendChild(c); row.appendChild(f);
+  // who is it for: radio cards
+  g0.appendChild(
+    h("div", { class: "dxLbl", id: "dxWho", text: "الهدية دي لمين؟" }),
+  );
+  var who = h("div", {
+    class: "dxRadios",
+    role: "radiogroup",
+    "aria-labelledby": "dxWho",
   });
-  uploader(g4, 'ضيف صور (ممكن أكتر من واحدة)', function(u){ cfg.photos.push({ id: uid(), src: u, caption: '' }); drawPh(); }, true);
+  [
+    ["female", "👧", "بنت", 'الكلام الجاهز هيبقى موجّه لبنت: "افتحي" و"كمّلي"'],
+    ["male", "👦", "ولد", 'الكلام الجاهز هيبقى موجّه لولد: "افتح" و"كمّل"'],
+  ].forEach(function (o) {
+    var id = fid();
+    var r = h("input", {
+      type: "radio",
+      name: "dxGender",
+      id: id,
+      value: o[0],
+    });
+    if ((cfg.gender || "female") === o[0]) r.checked = true;
+    r.addEventListener("change", function () {
+      if (r.checked) {
+        cfg.gender = o[0];
+        markDirty();
+      }
+    });
+    who.appendChild(
+      h("label", { class: "dxRadio", for: id }, [
+        r,
+        h("span", { class: "dxRadioIn" }, [
+          h("span", { class: "dxRadioEmo", "aria-hidden": "true", text: o[1] }),
+          h("strong", { text: o[2] }),
+          h("small", { text: o[3] }),
+        ]),
+      ]),
+    );
+  });
+  g0.appendChild(who);
+  note(
+    g0,
+    "ده بيغيّر الكلمات الجاهزة بس. النصوص اللي بتكتبها بنفسك (زي الرسالة) لازم تظبط صيغتها بإيدك.",
+  );
 
-  var g5 = group('البالونات (الأمنيات)');
-  field(g5, 'عنوان القسم', cfg.wishesTitle, function(v){ cfg.wishesTitle = v; });
-  field(g5, 'السطر تحت العنوان', cfg.wishesSub, function(v){ cfg.wishesSub = v; });
-  g5.appendChild(h('p', { class: 'help', text: 'كل بالونة بتتفرقع وتطلع الجملة اللي جواها.' }));
-  listEditor(g5, cfg.wishes, function(row, it, idx){
-    var f = h('div', { class: 'fields' });
-    var t = h('input', { type: 'text' }); t.value = it; t.addEventListener('input', function(){ cfg.wishes[idx] = t.value; });
-    f.appendChild(t); row.appendChild(f);
-  }, '+ ضيف بالونة', function(){ return ''; });
+  // birth date with live explanation
+  var bdInfo = h("div", {
+    class: "dxInfo",
+    role: "status",
+    "aria-live": "polite",
+  });
+  field(
+    g0,
+    "تاريخ ميلاد صاحب الهدية",
+    cfg.birthDate,
+    function (v) {
+      cfg.birthDate = v;
+      updBirth();
+    },
+    false,
+    "date",
+  );
+  g0.appendChild(bdInfo);
+  function updBirth() {
+    var b = parseBirth(cfg.birthDate);
+    if (!b) {
+      bdInfo.className = "dxInfo warn";
+      bdInfo.textContent =
+        "لسه مفيش تاريخ. التورتة هتطلع بـ ٥ شموع، والعداد مش هيظهر.";
+      return;
+    }
+    var now = new Date(),
+      nb = nextBirthday(b, now),
+      age = nb.getFullYear() - b.y;
+    var shown = Math.max(1, Math.min(7, age));
+    var days = Math.round(
+      (nb.getTime() -
+        new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()) /
+        86400000,
+    );
+    var when =
+      days === 0
+        ? "النهاردة 🎉"
+        : "بعد " +
+          arDigits(days) +
+          " يوم (" +
+          nb.toLocaleDateString("ar-EG", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          }) +
+          ")";
+    bdInfo.className = "dxInfo";
+    bdInfo.innerHTML = "";
+    bdInfo.appendChild(
+      h("div", {}, [
+        "🎂 عيد الميلاد الجاي: ",
+        h("b", { text: when }),
+        " — هيبقى " + gt(cfg, "عندها", "عنده") + " ",
+        h("b", { text: arDigits(age) + " سنة" }),
+      ]),
+    );
+    bdInfo.appendChild(
+      h("div", {}, [
+        "🕯️ الشموع على التورتة: ",
+        h("b", { text: arDigits(shown) }),
+        age > 7 ? " (الحد الأقصى ٧ عشان الشكل يفضل حلو)" : "",
+      ]),
+    );
+    bdInfo.appendChild(
+      h("div", {}, [
+        "⏳ العداد بيعدّ لحد: ",
+        h("b", {
+          text: nb.toLocaleDateString("ar-EG", {
+            day: "numeric",
+            month: "long",
+          }),
+        }),
+        " كل سنة، وفي اليوم نفسه بيظهر الجملة الخاصة بيه.",
+      ]),
+    );
+  }
+  updBirth();
 
-  var g6 = group('العداد (لحد عيد الميلاد الجاي)');
-  field(g6, 'العنوان', cfg.countTitle, function(v){ cfg.countTitle = v; });
-  field(g6, 'الجملة يوم عيد الميلاد نفسه', cfg.todayLine, function(v){ cfg.todayLine = v; });
 
-  var g7 = group('الختام والرد');
-  field(g7, 'الجملة الأخيرة', cfg.finalLine, function(v){ cfg.finalLine = v; });
-  var chk = h('input', { type: 'checkbox', id: 'replyOn' }); chk.checked = !!cfg.replyEnabled;
-  chk.addEventListener('change', function(){ cfg.replyEnabled = chk.checked; });
-  g7.appendChild(h('label', {}, [chk, ' إظهار مكان الرد']));
-  field(g7, 'عنوان مكان الرد', cfg.replyTitle, function(v){ cfg.replyTitle = v; });
-  var repliesBox = h('div'); g7.appendChild(repliesBox);
-  function loadReplies(){
-    fetch('/api/replies', { headers: { 'x-password': savedPw() } }).then(function(r){ return r.json(); }).then(function(j){
-      repliesBox.innerHTML = '';
-      repliesBox.appendChild(h('label', { text: 'الردود اللي جتلك' }));
-      if (!(j.replies || []).length) repliesBox.appendChild(h('p', { class: 'help', text: 'لسه مفيش ردود.' }));
-      (j.replies || []).forEach(function(rp){
-        repliesBox.appendChild(h('div', { class: 'reply-item' }, [
-          h('div', { text: rp.text }),
-          h('small', { text: new Date(rp.at).toLocaleString('ar-EG') }),
-          h('button', { class: 'rm', type: 'button', text: '×', 'aria-label': 'حذف الرد', onclick: function(){
-            fetch('/api/replies?id=' + encodeURIComponent(rp.id), { method: 'DELETE', headers: { 'x-password': savedPw() } }).then(loadReplies);
-          } })
-        ]));
+  /* ============ 2) lock screen (first thing on the site) ============ */
+  var g1 = group("🔒", "شاشة القفل (أول حاجة بتظهر)");
+
+  // hero photo
+  g1.appendChild(
+    h("div", {
+      class: "dxLbl",
+      text: "الصورة الدايرية فوق شاشة القفل (اختياري)",
+    }),
+  );
+  var heroPrev = h("div", { class: "dxHero" });
+  g1.appendChild(heroPrev);
+  function updPrev() {
+    heroPrev.innerHTML = "";
+    var disc = cfg.heroPhoto
+      ? h("img", {
+          class: "dxDisc",
+          src: cfg.heroPhoto,
+          alt: "الصورة الدايرية",
+        })
+      : h("div", { class: "dxDisc empty", "aria-hidden": "true", text: "🎈" });
+    heroPrev.appendChild(disc);
+    heroPrev.appendChild(
+      h("div", { class: "dxHeroTxt" }, [
+        h("div", { class: "dxHeroT", text: cfg.heroTitle || "—" }),
+        h("div", { class: "dxHeroN", text: cfg.name || "—" }),
+        h("div", { class: "dxHeroS", text: cfg.heroSub || "" }),
+      ]),
+    );
+  }
+  updPrev();
+  note(
+    g1,
+    "الوضع الافتراضي: مفيش صورة، وبتظهر ٣ بالونات ملونة على شاشة القفل. لو ضفت صورة بتظهر مكان البالونات على شاشة القفل، وكمان فوق الرسالة بعد ما تتفتح الهدية. الصورة اللي في المعاينة فوق هي اللي هتشوفها. دوس «حفظ التعديلات» عشان تظهر في الموقع.",
+  );
+  var heroBtns = h("div", { class: "dxRow" });
+  var rmHero = h("button", {
+    class: "btn ghost",
+    type: "button",
+    text: "شيل الصورة (ارجع للبالونات)",
+    onclick: function () {
+      cfg.heroPhoto = "";
+      markDirty();
+      updPrev();
+      syncHero();
+    },
+  });
+  function syncHero() {
+    rmHero.disabled = !cfg.heroPhoto;
+  }
+  dropzone(
+    g1,
+    "اختار الصورة الدايرية",
+    function (u) {
+      cfg.heroPhoto = u;
+      markDirty();
+      updPrev();
+      syncHero();
+    },
+    false,
+  );
+  heroBtns.appendChild(rmHero);
+  g1.appendChild(heroBtns);
+  syncHero();
+
+  field(g1, "العنوان (بالإنجليزي أحسن)", cfg.heroTitle, function (v) {
+    cfg.heroTitle = v;
+    updPrev();
+  });
+  field(g1, "الاسم", cfg.name, function (v) {
+    cfg.name = v;
+    updPrev();
+  });
+  field(g1, "السطر الصغير تحته", cfg.heroSub, function (v) {
+    cfg.heroSub = v;
+    updPrev();
+  });
+
+  field(g1, "السر (اللي هي هتكتبه عشان تفتح)", cfg.secret, function (v) {
+    cfg.secret = v;
+  });
+  field(
+    g1,
+    "تلميحة السر",
+    cfg.hint,
+    function (v) {
+      cfg.hint = v;
+    },
+    false,
+    "text",
+    "بتظهر لما تدوس على علامة ⓘ جنب خانة السر.",
+  );
+
+  /* ============ 3) letter ============ */
+  var g2 = group("💌", "الرسالة");
+  field(g2, "عنوان الرسالة", cfg.letterTitle, function (v) {
+    cfg.letterTitle = v;
+  });
+  field(
+    g2,
+    "نص الرسالة",
+    cfg.letter.join("\n"),
+    function (v) {
+      cfg.letter = v.split("\n");
+    },
+    true,
+    null,
+    "كل سطر بيطلع فقرة لوحدها.",
+  );
+
+  /* ============ 3) cake ============ */
+  var g3 = group("🎂", "التورتة");
+  field(g3, "عنوان القسم", cfg.cakeTitle, function (v) {
+    cfg.cakeTitle = v;
+  });
+  field(g3, "السطر تحت العنوان", cfg.cakeHint, function (v) {
+    cfg.cakeHint = v;
+  });
+  field(g3, "الجملة اللي تظهر لما كل الشموع تتطفي", cfg.wishLine, function (v) {
+    cfg.wishLine = v;
+  });
+  note(g3, "عدد الشموع بييجي من تاريخ الميلاد في أول قسم.");
+
+  /* ============ 4) photos ============ */
+  var g4 = group("📸", "الصور");
+  field(g4, "عنوان القسم", cfg.photosTitle, function (v) {
+    cfg.photosTitle = v;
+  });
+  var photoList = h("div", { class: "dxList" });
+  g4.appendChild(
+    h("div", { class: "dxLbl", text: "الصور بالترتيب اللي هتظهر بيه" }),
+  );
+  g4.appendChild(photoList);
+  function drawPh() {
+    photoList.innerHTML = "";
+    g4.setSummary(
+      cfg.photos.length ? arDigits(cfg.photos.length) + " صورة" : "فاضي",
+    );
+    if (!cfg.photos.length) {
+      photoList.appendChild(
+        h("div", {
+          class: "dxEmpty",
+          text: "لسه مفيش صور. ضيف من تحت، ولو سيبتها فاضية القسم كله هيختفي من الهدية.",
+        }),
+      );
+      return;
+    }
+    cfg.photos.forEach(function (ph, i) {
+      var cap = h("input", {
+        type: "text",
+        placeholder: "الكلام تحت الصورة (اختياري)",
+        "aria-label": "تعليق الصورة رقم " + arDigits(i + 1),
       });
-    }).catch(function(){});
+      cap.value = ph.caption || "";
+      cap.addEventListener("input", function () {
+        ph.caption = cap.value;
+        markDirty();
+      });
+      photoList.appendChild(
+        h("div", { class: "dxRowItem" }, [
+          h("span", {
+            class: "dxNum",
+            "aria-hidden": "true",
+            text: arDigits(i + 1),
+          }),
+          h("img", {
+            class: "dxThumb",
+            src: ph.src,
+            alt: "صورة رقم " + arDigits(i + 1),
+          }),
+          h("div", { class: "dxCols" }, [cap]),
+          actions(cfg.photos, i, drawPh, "حذف الصورة رقم " + arDigits(i + 1)),
+        ]),
+      );
+    });
+  }
+  drawPh();
+  dropzone(
+    g4,
+    "ضيف صور",
+    function (u) {
+      cfg.photos.push({ id: uid(), src: u, caption: "" });
+      markDirty();
+      drawPh();
+    },
+    true,
+  );
+  note(g4, "الصور بتتصغّر لوحدها قبل الرفع. استخدم الأسهم عشان تغيّر الترتيب.");
+
+  /* ============ 5) wishes / balloons ============ */
+  var g5 = group("🎈", "البالونات (الأمنيات)");
+  field(g5, "عنوان القسم", cfg.wishesTitle, function (v) {
+    cfg.wishesTitle = v;
+  });
+  field(g5, "السطر تحت العنوان", cfg.wishesSub, function (v) {
+    cfg.wishesSub = v;
+  });
+  g5.appendChild(
+    h("div", {
+      class: "dxLbl",
+      text: "الأمنيات بالترتيب (كل واحدة هي بالونة)",
+    }),
+  );
+  var wishList = h("div", { class: "dxList" });
+  g5.appendChild(wishList);
+  function drawW() {
+    wishList.innerHTML = "";
+    g5.setSummary(
+      cfg.wishes.length ? arDigits(cfg.wishes.length) + " بالونة" : "فاضي",
+    );
+    if (!cfg.wishes.length) {
+      wishList.appendChild(
+        h("div", {
+          class: "dxEmpty",
+          text: "مفيش بالونات. ضيف واحدة، ولو سيبتها فاضية القسم هيختفي.",
+        }),
+      );
+      return;
+    }
+    cfg.wishes.forEach(function (w, i) {
+      var t = h("input", {
+        type: "text",
+        placeholder: "الأمنية اللي هتطلع من البالونة",
+        "aria-label": "أمنية رقم " + arDigits(i + 1),
+      });
+      t.value = w;
+      t.addEventListener("input", function () {
+        cfg.wishes[i] = t.value;
+        markDirty();
+      });
+      wishList.appendChild(
+        h("div", { class: "dxRowItem" }, [
+          h("span", {
+            class: "dxBal",
+            style: "background:" + COLORS[i % COLORS.length],
+            "aria-hidden": "true",
+            text: arDigits(i + 1),
+          }),
+          h("div", { class: "dxCols" }, [t]),
+          actions(cfg.wishes, i, drawW, "حذف الأمنية رقم " + arDigits(i + 1)),
+        ]),
+      );
+    });
+  }
+  drawW();
+  g5.appendChild(
+    h("button", {
+      class: "btn dxAdd",
+      type: "button",
+      text: "+ ضيف بالونة",
+      onclick: function () {
+        cfg.wishes.push("");
+        markDirty();
+        drawW();
+        var ins = wishList.querySelectorAll("input");
+        if (ins.length) ins[ins.length - 1].focus();
+      },
+    }),
+  );
+
+  /* ============ 6) countdown ============ */
+  var g6 = group("⏳", "العداد (لحد عيد الميلاد الجاي)");
+  field(g6, "العنوان", cfg.countTitle, function (v) {
+    cfg.countTitle = v;
+  });
+  field(g6, "الجملة يوم عيد الميلاد نفسه", cfg.todayLine, function (v) {
+    cfg.todayLine = v;
+  });
+  note(g6, "العداد بيشتغل لوحده من تاريخ الميلاد.");
+
+  /* ============ 7) ending & replies ============ */
+  var g7 = group("💬", "الختام والردود");
+  field(g7, "الجملة الأخيرة", cfg.finalLine, function (v) {
+    cfg.finalLine = v;
+  });
+  var chkId = fid();
+  var chk = h("input", { type: "checkbox", id: chkId });
+  chk.checked = !!cfg.replyEnabled;
+  chk.addEventListener("change", function () {
+    cfg.replyEnabled = chk.checked;
+    markDirty();
+  });
+  g7.appendChild(
+    h("label", { class: "dxCheck", for: chkId }, [
+      chk,
+      h("span", { text: "إظهار مكان الرد في الهدية" }),
+    ]),
+  );
+  field(g7, "عنوان مكان الرد", cfg.replyTitle, function (v) {
+    cfg.replyTitle = v;
+  });
+  var repliesBox = h("div");
+  g7.appendChild(repliesBox);
+  var repliesNewestFirst = true,
+    repliesData = [];
+  function drawReplies() {
+    repliesBox.innerHTML = "";
+    var head = h("div", { class: "dxRepHead" }, [
+      h("div", { class: "dxLbl", text: "الردود اللي جتلك" }),
+    ]);
+    if (repliesData.length > 1) {
+      head.appendChild(
+        h("button", {
+          class: "dxMini wide",
+          type: "button",
+          text: repliesNewestFirst ? "الأحدث أولًا ↓" : "الأقدم أولًا ↑",
+          "aria-label": "ترتيب الردود",
+          onclick: function () {
+            repliesNewestFirst = !repliesNewestFirst;
+            drawReplies();
+          },
+        }),
+      );
+    }
+    repliesBox.appendChild(head);
+    g7.setSummary(
+      repliesData.length ? arDigits(repliesData.length) + " رد" : "",
+    );
+    if (!repliesData.length) {
+      repliesBox.appendChild(
+        h("div", { class: "dxEmpty", text: "لسه مفيش ردود." }),
+      );
+      return;
+    }
+    var list = repliesData.slice().sort(function (a, b) {
+      var d = new Date(a.at).getTime() - new Date(b.at).getTime();
+      return repliesNewestFirst ? -d : d;
+    });
+    list.forEach(function (rp) {
+      repliesBox.appendChild(
+        h("div", { class: "dxReply" }, [
+          h("div", { class: "dxReplyIn" }, [
+            h("div", { class: "dxReplyTxt", text: rp.text }),
+            h("small", { text: new Date(rp.at).toLocaleString("ar-EG") }),
+          ]),
+          h("button", {
+            class: "dxMini del",
+            type: "button",
+            text: "✕",
+            "aria-label": "حذف الرد",
+            title: "حذف الرد",
+            onclick: function () {
+              if (!confirm("تمسح الرد ده؟")) return;
+              fetch("/api/replies?id=" + encodeURIComponent(rp.id), {
+                method: "DELETE",
+                headers: { "x-password": savedPw() },
+              }).then(loadReplies);
+            },
+          }),
+        ]),
+      );
+    });
+  }
+  function loadReplies() {
+    fetch("/api/replies", { headers: { "x-password": savedPw() } })
+      .then(function (r) {
+        return r.json();
+      })
+      .then(function (j) {
+        repliesData = j.replies || [];
+        drawReplies();
+      })
+      .catch(function () {});
   }
   loadReplies();
 
-  var g8 = group('كلمة مرور اللوحة');
-  var p1 = h('input', { type: 'password', placeholder: 'كلمة مرور جديدة (٦ حروف على الأقل)', 'aria-label': 'كلمة مرور جديدة' });
-  var pmsg = h('div', { class: 'ok' });
+  /* ============ 8) dashboard password ============ */
+  var g8 = group("🔑", "كلمة مرور اللوحة");
+  var p1id = fid();
+  var p1 = h("input", {
+    type: "password",
+    id: p1id,
+    placeholder: "كلمة مرور جديدة (٦ حروف على الأقل)",
+    autocomplete: "new-password",
+  });
+  var pmsg = h("div", {
+    class: "dxUpSt",
+    role: "status",
+    "aria-live": "polite",
+  });
+  g8.appendChild(
+    h("label", { for: p1id, text: "كلمة مرور جديدة للوحة التحكم" }),
+  );
   g8.appendChild(p1);
-  g8.appendChild(h('button', { class: 'btn', type: 'button', style: 'margin-top:8px', text: 'تغيير', onclick: function(){
-    fetch('/api/password', { method: 'POST', headers: { 'content-type': 'application/json', 'x-password': savedPw() }, body: JSON.stringify({ password: p1.value }) })
-      .then(function(r){ return r.json(); }).then(function(j){
-        if (j.ok){ setSavedPw(p1.value); pmsg.textContent = 'اتغيرت ✅'; p1.value = ''; }
-        else pmsg.textContent = j.error === 'fixed_password' ? 'الباسورد ثابت من إعدادات Netlify' : 'لازم ٦ حروف على الأقل';
-      });
-  } }));
+  g8.appendChild(
+    h("button", {
+      class: "btn dxAdd",
+      type: "button",
+      text: "تغيير كلمة المرور",
+      onclick: function () {
+        fetch("/api/password", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            "x-password": savedPw(),
+          },
+          body: JSON.stringify({ password: p1.value }),
+        })
+          .then(function (r) {
+            return r.json();
+          })
+          .then(function (j) {
+            if (j.ok) {
+              setSavedPw(p1.value);
+              pmsg.className = "dxUpSt good";
+              pmsg.textContent = "اتغيرت ✅";
+              p1.value = "";
+            } else {
+              pmsg.className = "dxUpSt bad";
+              pmsg.textContent =
+                j.error === "fixed_password"
+                  ? "الباسورد ثابت من إعدادات Netlify"
+                  : j.error === "password too long"
+                    ? "طويلة أوي (الحد ١٢٨ حرف)"
+                    : "لازم ٦ حروف على الأقل";
+            }
+          })
+          .catch(function () {
+            pmsg.className = "dxUpSt bad";
+            pmsg.textContent = "في مشكلة، جرب تاني";
+          });
+      },
+    }),
+  );
   g8.appendChild(pmsg);
 
-  var msg = h('div', { class: 'ok', role: 'status' });
-  dash.appendChild(h('button', { class: 'btn red save', type: 'button', text: 'حفظ كل التعديلات', onclick: function(){
-    msg.textContent = 'بيحفظ...';
-    cfg.letter = cfg.letter.length ? cfg.letter : [''];
-    saveCfg(cfg).then(function(){ msg.textContent = 'اتحفظ ✅ افتح الرابط العادي وشوف'; }).catch(function(e){ msg.textContent = 'خطأ: ' + e.message; });
-  } }));
-  dash.appendChild(msg);
+  /* ---------- sticky save bar ---------- */
+  var pvOverlay = null;
+  function doSave() {
+    saveSt.className = "dxSt";
+    saveSt.textContent = "بيحفظ…";
+    saveBtn.disabled = true;
+    cfg.letter = cfg.letter.length ? cfg.letter : [""];
+    cfg.wishes = cfg.wishes.filter(function (w) {
+      return (w || "").trim();
+    });
+    drawW();
+    return saveCfg(cfg)
+      .then(function () {
+        dirty = false;
+        saveSt.className = "dxSt good";
+        saveSt.textContent = "اتحفظ ✅ دوس «معاينة الهدية» وشوف";
+        var fr = pvOverlay && pvOverlay.querySelector("iframe");
+        if (fr) fr.src = pvSrc();
+        return true;
+      })
+      .catch(function (e) {
+        saveSt.className = "dxSt bad";
+        saveSt.textContent = "ماتحفظش: " + ((e && e.message) || "حاول تاني");
+        return false;
+      })
+      .then(function (ok) {
+        saveBtn.disabled = false;
+        return ok;
+      });
+  }
+  saveBtn.addEventListener("click", doSave);
+  function pvSrc() {
+    return giftUrl + (giftUrl.indexOf("?") < 0 ? "?" : "&") + "pv=" + Date.now();
+  }
+  function closePreview() {
+    if (pvOverlay) {
+      document.removeEventListener("keydown", pvKey);
+      pvOverlay.remove();
+      pvOverlay = null;
+    }
+  }
+  function pvKey(e) {
+    if (e.key === "Escape") closePreview();
+  }
+  function showPreview() {
+    closePreview();
+    pvOverlay = h("div", { class: "dxPv", role: "dialog", "aria-modal": "true", "aria-label": "معاينة الهدية" }, [
+      h("div", { class: "dxPvBox" }, [
+        h("div", { class: "dxPvHead" }, [
+          h("strong", { text: "معاينة الهدية (آخر نسخة محفوظة)" }),
+          h("button", { class: "dxMini wide", type: "button", text: "إغلاق ✕", onclick: closePreview }),
+        ]),
+        h("iframe", { class: "dxPvFrame", title: "معاينة الهدية", src: pvSrc() }),
+      ]),
+    ]);
+    document.body.appendChild(pvOverlay);
+    document.addEventListener("keydown", pvKey);
+    pvOverlay.querySelector("button").focus();
+  }
+  function openPreview() {
+    function go() {
+      if (window.KHATWA_DEMO) {
+        window.onbeforeunload = null;
+        location.hash = "";
+        return;
+      }
+      showPreview();
+    }
+    if (dirty) {
+      doSave().then(function (ok) {
+        if (ok) go();
+      });
+    } else go();
+  }
+  dash.appendChild(h("div", { class: "dxBar" }, [saveSt, saveBtn]));
+  drawPh();
+  drawW();
 }
-
 /* ================= AUTH ================= */
 function mountAuth(root, onOk){
   root.innerHTML = '';
@@ -723,7 +1535,7 @@ function mountAuth(root, onOk){
       fetch(st.setup ? '/api/login' : '/api/setup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: pw.value }) })
         .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
         .then(function(res){
-          if (!res.ok){ err.textContent = res.j.error === 'short_password' ? 'لازم ٦ حروف على الأقل' : 'كلمة المرور غلط'; return; }
+          if (!res.ok){ err.textContent = /short/.test(res.j.error || '') ? 'لازم ٦ حروف على الأقل' : 'كلمة المرور غلط'; return; }
           setSavedPw(pw.value);
           loadCfg().then(onOk).catch(function(){ err.textContent = 'تعذر تحميل الإعدادات'; });
         }).catch(function(){ err.textContent = 'في مشكلة، جرب تاني'; });
@@ -741,7 +1553,7 @@ function mountAuth(root, onOk){
 /* ================= ROUTER ================= */
 function route(){
   var root = document.getElementById('app');
-  if (location.hash === '#dashboard'){
+  if (isDashPath() || location.hash === '#dashboard'){
     if (savedPw()) loadCfg().then(function(cfg){ mountDash(root, cfg); }).catch(function(){ mountAuth(root, function(cfg){ mountDash(root, cfg); }); });
     else mountAuth(root, function(cfg){ mountDash(root, cfg); });
   } else {
@@ -752,6 +1564,15 @@ addEventListener('hashchange', route);
 route();
 })();
 
+</script>
+<script>
+(function(){
+  var b=document.createElement('button'); b.type='button'; b.textContent='⚙️ لوحة التحكم';
+  b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:70;border:0;border-radius:24px;padding:10px 16px;min-height:44px;font:700 13px Cairo,system-ui,sans-serif;background:#fff;color:#5b1d6b;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer';
+  b.onclick=function(){ window.__bdpw='demo123'; location.hash='#dashboard'; };
+  function sync(){ b.style.display = location.hash==='#dashboard' ? 'none' : ''; }
+  addEventListener('hashchange',sync); document.body.appendChild(b); sync();
+})();
 </script>
 </body>
 </html>

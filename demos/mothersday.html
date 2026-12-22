@@ -1,0 +1,2051 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffe3d8" />
+    <title>هدية عيد الأم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Dancing+Script:wght@600&display=swap"
+    />
+    <style>
+      /* Layout: one continuous scroll. Gate, then flower bouquet > letter > reasons > photos > countdown > ending. Warm peach and rose, cream cards. */
+      :root {
+        --bg1: #fff3ec;
+        --bg2: #ffd9d0;
+        --ink: #4a2330;
+        --ink-2: #7a4a58;
+        --card: #fffaf6;
+        --line: #f1d3c6;
+        --rose: #b23a5e;
+        --rose-2: #8f2547;
+        --title: #9c3556;
+        --gold: #e3b66f;
+        --leaf: #5b9a6f;
+        --f-ar:
+          "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+        --f-disp: "Aref Ruqaa", "Cairo", serif;
+        --f-script: "Dancing Script", "Aref Ruqaa", cursive;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scrollbar-width: none;
+        background: var(--bg1);
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      html::-webkit-scrollbar {
+        display: none;
+      }
+      body {
+        overflow-wrap: anywhere;
+        margin: 0;
+        min-height: 100vh;
+        font-family: var(--f-ar);
+        color: var(--ink);
+        background: radial-gradient(
+            120% 70% at 50% 0%,
+            var(--bg2),
+            var(--bg1) 62%
+          )
+          fixed;
+        line-height: 1.7;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font-family: inherit;
+      }
+      #petals {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 60;
+      }
+      .page {
+        max-width: 460px;
+        margin: 0 auto;
+        padding: 14px 16px 70px;
+        position: relative;
+        overflow-x: clip;
+      }
+
+      .card {
+        background: var(--card);
+        color: var(--ink);
+        border-radius: 24px;
+        padding: 24px 20px;
+        box-shadow: 0 14px 30px rgba(120, 50, 70, 0.16);
+        position: relative;
+      }
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: 9px;
+        border: 1.5px dashed var(--line);
+        border-radius: 17px;
+        pointer-events: none;
+      }
+      .sec {
+        margin-top: 44px;
+        text-align: center;
+      }
+      .secTitle {
+        font-family: var(--f-disp);
+        font-weight: 700;
+        font-size: 32px;
+        margin: 0 0 4px;
+        color: var(--title);
+        line-height: 1.4;
+      }
+      .secSub {
+        margin: 0 0 16px;
+        color: var(--ink-2);
+        font-size: 14.5px;
+      }
+
+      /* gate */
+      .gate {
+        min-height: calc(100vh - 28px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .gateCard {
+        text-align: center;
+      }
+      .heroFlowers {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        height: 124px;
+        margin: -4px 0 4px;
+      }
+      .heroFlowers .fl {
+        display: block;
+        width: 62px;
+        height: 112px;
+      }
+      .heroFlowers .fl:nth-child(2) {
+        width: 74px;
+        height: 130px;
+        margin: 0 -8px;
+      }
+      .avatar {
+        width: 128px;
+        height: 128px;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+        margin: 0 auto 8px;
+        border: 5px solid #fff;
+        box-shadow:
+          0 0 0 4px var(--gold),
+          0 10px 20px rgba(120, 50, 70, 0.2);
+      }
+      .script {
+        font-family: var(--f-script);
+        color: var(--rose);
+        font-size: 36px;
+        line-height: 1.3;
+        margin: 6px 0 0;
+      }
+      .toName {
+        font-family: var(--f-disp);
+        font-weight: 700;
+        font-size: 32px;
+        color: var(--title);
+        margin: 2px 0 2px;
+      }
+      .heroSub {
+        color: var(--ink-2);
+        font-size: 14.5px;
+        margin: 0 0 18px;
+      }
+      .passRow {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: #fff;
+        border: 2px solid var(--gold);
+        border-radius: 14px;
+        padding: 6px 12px;
+      }
+      .passRow input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        font: 600 16px var(--f-ar);
+        text-align: center;
+        color: var(--ink);
+        padding: 9px 0;
+      }
+      .passRow input::placeholder {
+        color: #8f7c83;
+      }
+      .iconBtn {
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        width: 34px;
+        height: 34px;
+        padding: 2px;
+        opacity: 0.9;
+        flex: none;
+      }
+      .iconBtn svg {
+        width: 100%;
+        height: 100%;
+      }
+      .unlock {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 48px;
+        margin-top: 14px;
+        padding: 13px;
+        border: 0;
+        border-radius: 18px;
+        cursor: pointer;
+        color: #fff;
+        font: 800 17px var(--f-ar);
+        background: linear-gradient(180deg, #c9506f, var(--rose));
+        box-shadow: 0 8px 16px rgba(178, 58, 94, 0.32);
+      }
+      .unlock:active {
+        transform: translateY(1px);
+      }
+      .unlock svg {
+        width: 18px;
+        height: 18px;
+      }
+      .msg {
+        min-height: 20px;
+        margin-top: 10px;
+        font-size: 14px;
+        color: #a3202f;
+      }
+      .hintTxt {
+        margin-top: 6px;
+        font-size: 13.5px;
+        color: var(--title);
+      }
+
+      /* bouquet */
+      .bouquet {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 2px;
+        margin-top: 10px;
+      }
+      .fl {
+        border: 0;
+        background: none;
+        padding: 0;
+        cursor: pointer;
+        width: 66px;
+        height: 120px;
+        display: inline-block;
+      }
+      .fl svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        display: block;
+      }
+      .fl .pt {
+        transform-origin: 0 0;
+        transform: rotate(calc((var(--k) - 2.5) * 9deg)) scale(0.56);
+        transition: transform 0.75s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+      }
+      .fl.open .pt {
+        transform: rotate(calc(var(--k) * 60deg)) scale(1);
+      }
+      .fl .ctr {
+        opacity: 0;
+        transition: opacity 0.4s 0.3s;
+      }
+      .fl.open .ctr {
+        opacity: 1;
+      }
+      button.fl {
+        animation: sway 4s ease-in-out infinite;
+        animation-delay: var(--d);
+        transform-origin: 50% 100%;
+      }
+      button.fl.open {
+        animation: none;
+      }
+      @keyframes sway {
+        0%,
+        100% {
+          transform: rotate(-2deg);
+        }
+        50% {
+          transform: rotate(2deg);
+        }
+      }
+      .bloomLine {
+        min-height: 30px;
+        margin-top: 6px;
+        font-family: var(--f-disp);
+        font-weight: 700;
+        font-size: 23px;
+        color: var(--title);
+      }
+      .tapHint {
+        color: var(--ink-2);
+        font-size: 13.5px;
+        margin-top: 4px;
+      }
+
+      /* letter */
+      .letter {
+        text-align: center;
+        margin-top: 44px;
+      }
+      .letter h2 {
+        font-family: var(--f-disp);
+        font-weight: 700;
+        font-size: 32px;
+        margin: 0 0 8px;
+        color: var(--title);
+        line-height: 1.4;
+      }
+      .letter p {
+        white-space: pre-line;
+        margin: 0;
+        font-size: 16.5px;
+        line-height: 2;
+      }
+      .moreBtn {
+        display: block;
+        margin: 18px auto 0;
+        min-height: 44px;
+        padding: 10px 28px;
+        border: 0;
+        border-radius: 30px;
+        cursor: pointer;
+        color: #fff;
+        font: 700 15px var(--f-ar);
+        background: linear-gradient(180deg, #c9506f, var(--rose));
+        box-shadow: 0 6px 12px rgba(178, 58, 94, 0.3);
+      }
+
+      /* reasons */
+      .reasons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .rc {
+        display: grid;
+        border: 0;
+        background: none;
+        padding: 0;
+        cursor: pointer;
+        perspective: 800px;
+        min-height: 132px;
+        text-align: center;
+        color: inherit;
+      }
+      .face {
+        grid-area: 1/1;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        transition: transform 0.55s;
+        border-radius: 18px;
+        padding: 14px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+      }
+      .front {
+        background: linear-gradient(160deg, #fff, #ffeae3);
+        border: 1.5px solid var(--line);
+        box-shadow: 0 8px 16px rgba(120, 50, 70, 0.1);
+      }
+      .front i {
+        font-style: normal;
+        font-size: 26px;
+        line-height: 1;
+      }
+      .front b {
+        font-family: var(--f-disp);
+        font-size: 21px;
+        color: var(--title);
+      }
+      .front small {
+        font-size: 12px;
+        color: var(--ink-2);
+      }
+      .back {
+        background: var(--rose);
+        color: #fff;
+        font-weight: 700;
+        font-size: 15px;
+        line-height: 1.75;
+        transform: rotateY(180deg);
+        box-shadow: 0 8px 16px rgba(178, 58, 94, 0.25);
+      }
+      .rc.flip .front {
+        transform: rotateY(-180deg);
+      }
+      .rc.flip .back {
+        transform: rotateY(0);
+      }
+      .rc:focus-visible,
+      .fl:focus-visible,
+      .arrows button:focus-visible,
+      .moreBtn:focus-visible,
+      .unlock:focus-visible,
+      .again:focus-visible,
+      .relight:focus-visible {
+        outline: 3px solid var(--rose-2);
+        outline-offset: 3px;
+      }
+
+      /* photos */
+      .photos {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 12px 6vw 20px;
+        margin: 0 -16px;
+        scrollbar-width: none;
+      }
+      .photos::-webkit-scrollbar {
+        display: none;
+      }
+      .pol {
+        flex: none;
+        width: 70%;
+        max-width: 280px;
+        scroll-snap-align: center;
+        background: #fff;
+        padding: 10px 10px 12px;
+        border-radius: 6px;
+        transform: rotate(var(--r));
+        box-shadow: 0 12px 22px rgba(120, 50, 70, 0.25);
+        color: var(--ink);
+      }
+      .pol img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4/5;
+        object-fit: cover;
+        border-radius: 3px;
+        background: #f3e6e0;
+      }
+      .pol p {
+        margin: 10px 0 0;
+        font-family: var(--f-disp);
+        font-size: 17px;
+        color: var(--title);
+        min-height: 26px;
+      }
+      .arrows {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+      }
+      .arrows button {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 0;
+        cursor: pointer;
+        background: var(--rose);
+        color: #fff;
+        font-size: 18px;
+      }
+
+      /* countdown */
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .tile {
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 16px;
+        padding: 12px 4px;
+        box-shadow: 0 6px 12px rgba(120, 50, 70, 0.08);
+      }
+      .tile b {
+        display: block;
+        font-family: var(--f-disp);
+        font-weight: 700;
+        font-size: 30px;
+        line-height: 1.2;
+        color: var(--title);
+        font-variant-numeric: tabular-nums;
+      }
+      .tile span {
+        font-size: 12.5px;
+        color: var(--ink-2);
+      }
+      .today {
+        font-family: var(--f-disp);
+        font-weight: 700;
+        font-size: 28px;
+        color: var(--title);
+        margin-top: 12px;
+      }
+
+      /* ending */
+      .finalLine {
+        text-align: center;
+        font-family: var(--f-disp);
+        font-weight: 700;
+        font-size: 30px;
+        color: var(--title);
+        margin: 44px 0 0;
+        line-height: 1.6;
+      }
+      .reply {
+        margin-top: 24px;
+        text-align: center;
+      }
+      .reply h3 {
+        margin: 0 0 10px;
+        font-family: var(--f-disp);
+        font-weight: 700;
+        font-size: 26px;
+        color: var(--title);
+      }
+      .reply textarea {
+        width: 100%;
+        min-height: 92px;
+        padding: 12px;
+        border: 2px solid var(--gold);
+        border-radius: 14px;
+        background: #fff;
+        font: 15px/1.8 var(--f-ar);
+        color: var(--ink);
+        resize: vertical;
+        outline: 0;
+      }
+      .ok {
+        font-size: 13px;
+        color: #25603f;
+        margin-top: 8px;
+        min-height: 18px;
+      }
+      .again,
+      .relight {
+        display: block;
+        margin: 22px auto 0;
+        min-height: 44px;
+        padding: 10px 22px;
+        background: transparent;
+        border: 1.5px solid var(--rose);
+        border-radius: 30px;
+        color: var(--rose-2);
+        font: 700 14px var(--f-ar);
+        cursor: pointer;
+      }
+
+      /* dashboard + auth */
+      .dash {
+        margin-top: 22px;
+        padding: 18px 16px 24px;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 14px 30px rgba(120, 50, 70, 0.2);
+        color: #2b2236;
+      }
+      .dash h1 {
+        margin: 0;
+        font-size: 22px;
+      }
+      .dashHead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .dash details {
+        border-top: 1px solid #efe6e8;
+        padding: 10px 0;
+      }
+      .dash summary {
+        cursor: pointer;
+        font-weight: 800;
+        font-size: 16px;
+        padding: 6px 0;
+        color: var(--title);
+      }
+      .dash label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #5b4a52;
+        margin: 12px 0 4px;
+      }
+      .dash input[type="text"],
+      .dash input[type="password"],
+      .dash input[type="date"],
+      .dash input[type="number"],
+      .dash textarea,
+      .dash select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1.5px solid #e2d4d9;
+        border-radius: 10px;
+        font: 15px var(--f-ar);
+        color: #2b2236;
+        background: #fff;
+      }
+      .dash textarea {
+        min-height: 110px;
+        line-height: 1.8;
+      }
+      .item {
+        position: relative;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 10px;
+        margin-top: 10px;
+        border: 1.5px solid #efe6e8;
+        border-radius: 12px;
+      }
+      .item .fields {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .item img {
+        width: 62px;
+        height: 62px;
+        object-fit: cover;
+        border-radius: 10px;
+        flex: none;
+      }
+      .rm {
+        flex: none;
+        width: 34px;
+        height: 34px;
+        border: 0;
+        border-radius: 50%;
+        background: #f7dde1;
+        color: #8f1a2b;
+        font-size: 18px;
+        cursor: pointer;
+      }
+      .btn {
+        min-height: 40px;
+        padding: 10px 16px;
+        border: 0;
+        border-radius: 10px;
+        cursor: pointer;
+        font: 700 14px var(--f-ar);
+        color: #fff;
+        background: #25603f;
+      }
+      .btn.red {
+        background: var(--rose);
+      }
+      .btn.ghost {
+        background: #fff;
+        color: var(--title);
+        border: 1.5px solid #e2d4d9;
+      }
+      .save {
+        margin-top: 18px;
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+      }
+      .help {
+        font-size: 12.5px;
+        color: #6f6068;
+        margin: 4px 0 0;
+        line-height: 1.6;
+      }
+      .authCard {
+        max-width: 380px;
+        margin: 60px auto 0;
+        padding: 24px 20px;
+        text-align: center;
+      }
+      .authCard input {
+        width: 100%;
+        padding: 12px;
+        margin: 12px 0 4px;
+        border: 1.5px solid #e2d4d9;
+        border-radius: 10px;
+        font: 16px var(--f-ar);
+        text-align: center;
+      }
+      .reply-item {
+        padding: 10px 12px;
+        border: 1.5px solid #efe6e8;
+        border-radius: 12px;
+        margin-top: 8px;
+        position: relative;
+        padding-left: 48px;
+      }
+      .reply-item small {
+        display: block;
+        color: #6f6068;
+        margin-top: 4px;
+      }
+      .reply-item .rm {
+        position: absolute;
+        left: 8px;
+        top: 8px;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  <style>html{scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}</style></head>
+  <body>
+    <canvas id="petals" aria-hidden="true"></canvas>
+    <main class="page">
+      <h1 class="sr">هدية عيد الأم</h1>
+      <div id="app"></div>
+    </main>
+    <script>
+(function(){
+  var K='mday_preview_';
+  var seed={"secret": "mama", "hint": "اللي بنقولها لبعض كل يوم 🌷", "heroTitle": "Happy Mother's Day", "name": "ماما", "heroSub": "كل سنة وإنتِ أحلى أم في الدنيا", "heroPhoto": "", "bloomTitle": "افتحي الباقة", "bloomHint": "دوسي على كل وردة عشان تتفتح", "flowers": 5, "bloomLine": "كل سنة وإنتِ أحلى وردة في حياتي 🌷", "letterTitle": "شكرًا يا ماما", "letter": ["يا أغلى حاجة في حياتي،", "مهما كتبت مش هعرف أشكرك على كل اللي عملتيه عشاني.", "دعواتك كانت دايمًا سندي، وحضنك أحلى مكان في الدنيا."], "reasonsTitle": "أسباب بحبك", "reasonsSub": "دوسي على أي كارت عشان تقلبيه", "reasons": ["عشان حضنك بينسيني أي تعب", "عشان دعواتك بتفتحلي الأبواب", "عشان بتصدّقي فيّا أكتر من نفسي", "عشان أكلك أحلى أكل في الدنيا", "عشان بتسامحي من غير ما أطلب", "عشان إنتِ بيتي وأماني"], "photosTitle": "ذكرياتنا", "photos": [{"id": "p0", "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MDAgNTAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2EnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAnIHN0b3AtY29sb3I9JyNmZmQ5YzknLz48c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyNmNmE1YjgnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0nNDAwJyBoZWlnaHQ9JzUwMCcgZmlsbD0ndXJsKCNhKScvPjx0ZXh0IHg9JzIwMCcgeT0nMjkwJyBmb250LXNpemU9JzE1MCcgdGV4dC1hbmNob3I9J21pZGRsZSc+8J+MtzwvdGV4dD48L3N2Zz4=", "caption": "صورة من ذكرياتنا"}, {"id": "p1", "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MDAgNTAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2EnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAnIHN0b3AtY29sb3I9JyNmZmU5YjgnLz48c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyNmOGI5OGEnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0nNDAwJyBoZWlnaHQ9JzUwMCcgZmlsbD0ndXJsKCNhKScvPjx0ZXh0IHg9JzIwMCcgeT0nMjkwJyBmb250LXNpemU9JzE1MCcgdGV4dC1hbmNob3I9J21pZGRsZSc+4piA77iPPC90ZXh0Pjwvc3ZnPg==", "caption": "يوم حلو"}, {"id": "p2", "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MDAgNTAwJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2EnIHgxPScwJyB5MT0nMCcgeDI9JzEnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAnIHN0b3AtY29sb3I9JyNmOWM2ZDQnLz48c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyNlOThhYTYnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0nNDAwJyBoZWlnaHQ9JzUwMCcgZmlsbD0ndXJsKCNhKScvPjx0ZXh0IHg9JzIwMCcgeT0nMjkwJyBmb250LXNpemU9JzE1MCcgdGV4dC1hbmNob3I9J21pZGRsZSc+8J+SkDwvdGV4dD48L3N2Zz4=", "caption": "لحظة مش هتتنسي"}], "eventDate": "2000-03-21", "countTitle": "لحد عيد الأم الجاي", "todayLine": "النهاردة عيدك يا أحلى أم 🌷", "finalLine": "كل سنة وإنتِ أغلى حاجة عندي 💐", "replyEnabled": true, "replyTitle": "اكتبيلي رد"};
+  function get(k,d){try{var v=localStorage.getItem(K+k);return v?JSON.parse(v):d;}catch(e){return d;}}
+  function set(k,v){try{localStorage.setItem(K+k,JSON.stringify(v));}catch(e){}}
+  function J(o,s){return new Response(JSON.stringify(o),{status:s||200,headers:{'content-type':'application/json'}});}
+  var real=window.fetch.bind(window);
+  window.fetch=function(u,init){
+    init=init||{}; var url=String(u); var m=(init.method||'GET').toUpperCase();
+    if(url==='/seed.json') return Promise.resolve(J(seed));
+    if(url.indexOf('/api/')!==0) return real(u,init);
+    var path=url.slice(4).split('?')[0];
+    var pw=(init.headers&&init.headers['x-password'])||'';
+    var auth=get('auth',null);
+    function ok(){return auth&&pw===auth;}
+    if(path==='/status') return Promise.resolve(J({setup:!!auth,fixed:false}));
+    if(path==='/setup'){var b=JSON.parse(init.body);if(auth)return Promise.resolve(J({error:'already setup'},409));if(!b.password||b.password.length<6)return Promise.resolve(J({error:'password too short'},400));set('auth',b.password);return Promise.resolve(J({ok:true}));}
+    if(path==='/login'){var b2=JSON.parse(init.body);return Promise.resolve(b2.password===auth?J({ok:true}):J({error:'unauthorized'},401));}
+    if(path==='/password'){if(!ok())return Promise.resolve(J({error:'unauthorized'},401));var b3=JSON.parse(init.body);if(!b3.password||b3.password.length<6)return Promise.resolve(J({error:'password too short'},422));set('auth',b3.password);return Promise.resolve(J({ok:true}));}
+    if(path==='/config'&&m==='GET') return Promise.resolve(J({cfg:get('cfg',null)}));
+    if(path==='/config'&&m==='PUT'){if(!ok())return Promise.resolve(J({error:'unauthorized'},401));try{set('cfg',JSON.parse(init.body));}catch(e){}return Promise.resolve(J({ok:true}));}
+    if(path==='/media'){return new Promise(function(res){var r=new FileReader();r.onload=function(){res(J({id:'x',url:r.result}));};r.readAsDataURL(init.body);});}
+    if(path==='/replies'&&m==='POST'){var t=JSON.parse(init.body).text;var l=get('replies',[]);l.unshift({id:String(Date.now()),text:t,at:new Date().toISOString()});set('replies',l);return Promise.resolve(J({ok:true}));}
+    if(path==='/replies'&&m==='GET'){if(!ok())return Promise.resolve(J({error:'unauthorized'},401));return Promise.resolve(J({replies:get('replies',[])}));}
+    if(path==='/replies'&&m==='DELETE'){var id=new URL(url,location.href).searchParams.get('id');set('replies',get('replies',[]).filter(function(r){return r.id!==id;}));return Promise.resolve(J({ok:true}));}
+    return Promise.resolve(J({error:'not_found'},404));
+  };
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+
+  function h(tag, attrs, kids) {
+    var el = document.createElement(tag);
+    attrs = attrs || {};
+    for (var k in attrs) {
+      if (k === "text") el.textContent = attrs[k];
+      else if (k === "html") el.innerHTML = attrs[k];
+      else if (k.indexOf("on") === 0 && typeof attrs[k] === "function")
+        el.addEventListener(k.slice(2), attrs[k]);
+      else el.setAttribute(k, attrs[k]);
+    }
+    (kids || []).forEach(function (c) {
+      if (c)
+        el.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+    });
+    return el;
+  }
+  var _fid = 0;
+  function fid() {
+    return "f" + ++_fid;
+  }
+  function uid() {
+    return Math.random().toString(36).slice(2) + Date.now().toString(36);
+  }
+  function arDigits(n) {
+    return String(n).replace(/\d/g, function (d) {
+      return "٠١٢٣٤٥٦٧٨٩"[d];
+    });
+  }
+  /* scroll only the current window (safe inside an iframe preview) */
+  var SCROLL_GAP = 64;
+  function scrollToEl(el) {
+    window.scrollTo({
+      top: Math.max(
+        0,
+        el.getBoundingClientRect().top + window.pageYOffset - SCROLL_GAP,
+      ),
+      behavior: "smooth",
+    });
+  }
+
+  var PETAL_COLORS = [
+    "#f4a6b7",
+    "#ffc9a8",
+    "#f9d5df",
+    "#e8b86d",
+    "#e98aa3",
+    "#ffe3c9",
+  ];
+  var FLOWER_COLORS = [
+    "#ee7f9d",
+    "#ffa77a",
+    "#f2bd4e",
+    "#d95c85",
+    "#b98ad1",
+    "#ff8f70",
+    "#7fbf99",
+  ];
+  var MIN_FLOWERS = 3,
+    MAX_FLOWERS = 7;
+
+  /* ---------- config ---------- */
+  function defaultCfg() {
+    return {
+      secret: "mama",
+      hint: "اللي بنقولها لبعض كل يوم 🌷",
+      heroTitle: "Happy Mother's Day",
+      name: "ماما",
+      heroSub: "كل سنة وإنتِ أحلى أم في الدنيا",
+      heroPhoto: "",
+      bloomTitle: "افتحي الباقة",
+      bloomHint: "دوسي على كل وردة عشان تتفتح",
+      flowers: 5,
+      bloomLine: "كل سنة وإنتِ أحلى وردة في حياتي 🌷",
+      letterTitle: "شكرًا يا ماما",
+      letter: [
+        "يا أغلى حاجة في حياتي،",
+        "مهما كتبت مش هعرف أشكرك على كل اللي عملتيه عشاني.",
+        "دعواتك كانت دايمًا سندي، وحضنك أحلى مكان في الدنيا.",
+      ],
+      reasonsTitle: "أسباب بحبك",
+      reasonsSub: "دوسي على أي كارت عشان تقلبيه",
+      reasons: [
+        "عشان حضنك بينسيني أي تعب",
+        "عشان دعواتك بتفتحلي الأبواب",
+        "عشان بتصدّقي فيّا أكتر من نفسي",
+        "عشان أكلك أحلى أكل في الدنيا",
+        "عشان بتسامحي من غير ما أطلب",
+        "عشان إنتِ بيتي وأماني",
+      ],
+      photosTitle: "ذكرياتنا",
+      photos: [],
+      eventDate: "2000-03-21",
+      countTitle: "لحد عيد الأم الجاي",
+      todayLine: "النهاردة عيدك يا أحلى أم 🌷",
+      finalLine: "كل سنة وإنتِ أغلى حاجة عندي 💐",
+      replyEnabled: true,
+      replyTitle: "اكتبيلي رد",
+    };
+  }
+  function clampFlowers(n) {
+    n = Math.round(Number(n));
+    if (!isFinite(n)) n = 5;
+    return Math.max(MIN_FLOWERS, Math.min(MAX_FLOWERS, n));
+  }
+  function normalize(c) {
+    var d = defaultCfg();
+    c = c && typeof c === "object" ? c : {};
+    var o = {};
+    for (var k in d) o[k] = c[k] === undefined || c[k] === null ? d[k] : c[k];
+    ["letter", "reasons", "photos"].forEach(function (k) {
+      if (!Array.isArray(o[k])) o[k] = d[k];
+    });
+    o.photos = o.photos.filter(function (p) {
+      return p && typeof p === "object";
+    });
+    o.photos.forEach(function (p) {
+      if (!p.id) p.id = uid();
+    });
+    o.flowers = clampFlowers(o.flowers);
+    return o;
+  }
+
+  var PW_KEY = "mothergift_pw";
+  function savedPw() {
+    try {
+      return sessionStorage.getItem(PW_KEY) || "";
+    } catch (e) {
+      return "";
+    }
+  }
+  function setSavedPw(v) {
+    try {
+      sessionStorage.setItem(PW_KEY, v || "");
+    } catch (e) {}
+  }
+
+  function loadCfg() {
+    function seed() {
+      return fetch("/seed.json")
+        .then(function (r) {
+          return r.ok ? r.json() : {};
+        })
+        .then(normalize)
+        .catch(function () {
+          return normalize({});
+        });
+    }
+    return fetch("/api/config")
+      .then(function (r) {
+        return r.json();
+      })
+      .then(function (j) {
+        return j && j.cfg ? normalize(j.cfg) : seed();
+      })
+      .catch(seed);
+  }
+  function saveCfg(cfg) {
+    return fetch("/api/config", {
+      method: "PUT",
+      headers: { "content-type": "application/json", "x-password": savedPw() },
+      body: JSON.stringify(cfg),
+    }).then(function (r) {
+      if (!r.ok)
+        return r.json().then(function (j) {
+          throw new Error(j.error || "save_failed");
+        });
+      return r.json();
+    });
+  }
+  /* shrink in the browser (max 1100px, JPEG) then upload */
+  function uploadMedia(file) {
+    return new Promise(function (resolve, reject) {
+      if (!/^image\//.test(file.type)) {
+        reject(new Error("الملف مش صورة"));
+        return;
+      }
+      var img = new Image(),
+        reader = new FileReader();
+      reader.onload = function () {
+        img.onload = function () {
+          var max = 1100,
+            w = img.width,
+            hh = img.height;
+          if (w > max || hh > max) {
+            var sc = max / Math.max(w, hh);
+            w = Math.round(w * sc);
+            hh = Math.round(hh * sc);
+          }
+          var cv = document.createElement("canvas");
+          cv.width = w;
+          cv.height = hh;
+          cv.getContext("2d").drawImage(img, 0, 0, w, hh);
+          cv.toBlob(
+            function (blob) {
+              if (!blob) {
+                reject(new Error("تعذر تجهيز الصورة"));
+                return;
+              }
+              fetch("/api/media", {
+                method: "POST",
+                headers: {
+                  "content-type": "image/jpeg",
+                  "x-password": savedPw(),
+                },
+                body: blob,
+              })
+                .then(function (r) {
+                  if (!r.ok)
+                    return r.json().then(function (j) {
+                      throw new Error(j.error || "upload_failed");
+                    });
+                  return r.json();
+                })
+                .then(function (j) {
+                  resolve(j.url);
+                })
+                .catch(reject);
+            },
+            "image/jpeg",
+            0.82,
+          );
+        };
+        img.onerror = function () {
+          reject(new Error("الصورة مش مدعومة (جرّب JPG أو PNG)"));
+        };
+        img.src = reader.result;
+      };
+      reader.onerror = function () {
+        reject(new Error("تعذر قراءة الملف"));
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* ---------- petals + sound ---------- */
+  var bits = [],
+    petalRun = false;
+  var _ac = null;
+  function tone(f, t0, d, vol) {
+    try {
+      _ac = _ac || new (window.AudioContext || window.webkitAudioContext)();
+      var o = _ac.createOscillator(),
+        g = _ac.createGain();
+      o.type = "sine";
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, _ac.currentTime + t0);
+      g.gain.exponentialRampToValueAtTime(
+        vol || 0.08,
+        _ac.currentTime + t0 + 0.03,
+      );
+      g.gain.exponentialRampToValueAtTime(0.0001, _ac.currentTime + t0 + d);
+      o.connect(g);
+      g.connect(_ac.destination);
+      o.start(_ac.currentTime + t0);
+      o.stop(_ac.currentTime + t0 + d + 0.05);
+    } catch (e) {}
+  }
+  var NOTES = [523, 587, 659, 784, 880, 988, 1047];
+  function chord() {
+    [523, 659, 784, 1047].forEach(function (f, i) {
+      tone(f, i * 0.12, 0.9, 0.07);
+    });
+  }
+  function burst(x, y, n) {
+    var cv = document.getElementById("petals");
+    if (!cv) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var ctx = cv.getContext("2d");
+    cv.width = innerWidth;
+    cv.height = innerHeight;
+    x = x == null ? cv.width / 2 : x;
+    y = y == null ? cv.height * 0.35 : y;
+    for (var i = 0; i < (n || 90); i++) {
+      var a = Math.random() * Math.PI * 2,
+        s = 2 + Math.random() * 6;
+      bits.push({
+        x: x,
+        y: y,
+        vx: Math.cos(a) * s,
+        vy: Math.sin(a) * s - 4,
+        w: 5 + Math.random() * 5,
+        hh: 8 + Math.random() * 6,
+        r: Math.random() * 6,
+        vr: (Math.random() - 0.5) * 0.3,
+        c: PETAL_COLORS[i % PETAL_COLORS.length],
+        life: 0,
+      });
+    }
+    if (petalRun) return;
+    petalRun = true;
+    (function tick() {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      bits = bits.filter(function (p) {
+        return p.y < cv.height + 20 && p.life < 280;
+      });
+      bits.forEach(function (p) {
+        p.life++;
+        p.vy += 0.12;
+        p.vx *= 0.99;
+        p.x += p.vx + Math.sin(p.life / 12 + p.r) * 0.6;
+        p.y += p.vy * 0.8;
+        p.r += p.vr;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.r);
+        ctx.fillStyle = p.c;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.w / 2, p.hh / 2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+      if (bits.length) requestAnimationFrame(tick);
+      else {
+        petalRun = false;
+        ctx.clearRect(0, 0, cv.width, cv.height);
+      }
+    })();
+  }
+
+  /* ---------- artwork ---------- */
+  function flowerSvg(color) {
+    var petals = "";
+    for (var k = 0; k < 6; k++)
+      petals +=
+        '<ellipse class="pt" cx="0" cy="-15" rx="9.5" ry="16" fill="' +
+        color +
+        '" style="--k:' +
+        k +
+        '"/>';
+    return (
+      '<svg viewBox="0 0 70 124" aria-hidden="true">' +
+      '<path d="M35 58C33 82 38 100 35 122" fill="none" stroke="#5b9a6f" stroke-width="3.2" stroke-linecap="round"/>' +
+      '<ellipse cx="25" cy="92" rx="11" ry="5" transform="rotate(-35 25 92)" fill="#79b58a"/>' +
+      '<ellipse cx="46" cy="104" rx="11" ry="5" transform="rotate(35 46 104)" fill="#68a97b"/>' +
+      '<g transform="translate(35 42)">' +
+      petals +
+      '<circle class="ctr" r="6.5" fill="#f4c95d"/></g></svg>'
+    );
+  }
+  function heroFlowers() {
+    var d = h("div", { class: "heroFlowers", "aria-hidden": "true" });
+    [0, 1, 2].forEach(function (i) {
+      d.appendChild(
+        h("span", {
+          class: "fl open",
+          html: flowerSvg(FLOWER_COLORS[[0, 3, 1][i]]),
+        }),
+      );
+    });
+    return d;
+  }
+  var LOCK_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="#f4c95d" stroke="#f4c95d"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
+  var EYE_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#6f4a5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var EYE_OFF_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#6f4a5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.2A10.6 10.6 0 0112 5c7 0 11 7 11 7a18 18 0 01-3.6 4.4M6.5 6.6C3.4 8.6 1 12 1 12s4 7 11 7c1.4 0 2.7-.3 3.9-.8M9.5 9.6a3 3 0 004.2 4.2"/></svg>';
+  var HINT_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#b23a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>';
+
+  /* date helpers (month and day only, the year is ignored) */
+  function parseEvent(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || "");
+    return m ? { m: +m[2] - 1, d: +m[3] } : null;
+  }
+  function nextEvent(e, now) {
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var t = new Date(now.getFullYear(), e.m, e.d);
+    if (t.getTime() < today.getTime())
+      t = new Date(now.getFullYear() + 1, e.m, e.d);
+    return t;
+  }
+
+  /* ================= GIFT VIEW ================= */
+  var timer = null;
+  function mountGift(root, cfg) {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+    root.innerHTML = "";
+    var ev = parseEvent(cfg.eventDate);
+
+    /* gate */
+    var gate = h("section", { class: "gate" });
+    var input = h("input", {
+      type: "password",
+      placeholder: "Password",
+      autocomplete: "off",
+      "aria-label": "كلمة السر",
+    });
+    var eyeBtn = h("button", {
+      class: "iconBtn",
+      type: "button",
+      "aria-label": "إظهار السر",
+      html: EYE_SVG,
+      onclick: function () {
+        var show = input.type === "password";
+        input.type = show ? "text" : "password";
+        eyeBtn.innerHTML = show ? EYE_OFF_SVG : EYE_SVG;
+      },
+    });
+    var msg = h("div", { class: "msg", role: "status" });
+    var hint = h("div", { class: "hintTxt", hidden: "" }, [
+      "تلميحة: " + cfg.hint,
+    ]);
+    var top = cfg.heroPhoto
+      ? h("img", { class: "avatar", src: cfg.heroPhoto, alt: "" })
+      : heroFlowers();
+    gate.appendChild(
+      h("div", { class: "card gateCard" }, [
+        top,
+        h("div", { class: "script", text: cfg.heroTitle }),
+        h("div", { class: "toName", text: cfg.name }),
+        h("div", { class: "heroSub", text: cfg.heroSub }),
+        h("div", { class: "passRow" }, [
+          input,
+          eyeBtn,
+          h("button", {
+            class: "iconBtn",
+            type: "button",
+            "aria-label": "تلميحة",
+            html: HINT_SVG,
+            onclick: function () {
+              hint.hidden = !hint.hidden;
+            },
+          }),
+        ]),
+        h("button", {
+          class: "unlock",
+          type: "button",
+          onclick: tryUnlock,
+          html: LOCK_SVG + "<span>افتحي</span>",
+        }),
+        msg,
+        hint,
+      ]),
+    );
+    root.appendChild(gate);
+    input.addEventListener("keydown", function (ev2) {
+      if (ev2.key === "Enter") tryUnlock();
+    });
+
+    function tryUnlock() {
+      if (
+        (input.value || "").trim().toLowerCase() ===
+        String(cfg.secret).trim().toLowerCase()
+      ) {
+        gate.hidden = true;
+        story.hidden = false;
+        window.scrollTo(0, 0);
+        burst(null, null, 120);
+      } else {
+        msg.textContent = "مش دي، جربي تاني 🙂";
+      }
+    }
+
+    var story = h("div", { class: "story", hidden: "" });
+    root.appendChild(story);
+
+    /* bouquet */
+    var letterSec;
+    var bs = h("section", { class: "sec", style: "margin-top:18px" });
+    bs.appendChild(h("h2", { class: "secTitle", text: cfg.bloomTitle }));
+    bs.appendChild(h("p", { class: "secSub", text: cfg.bloomHint }));
+    var bq = h("div", { class: "bouquet" });
+    var line = h("div", { class: "bloomLine", "aria-live": "polite" });
+    var again = h("button", {
+      type: "button",
+      class: "relight",
+      hidden: "",
+      text: "لمّي الباقة تاني 🌷",
+      onclick: function () {
+        bq.querySelectorAll(".fl.open").forEach(function (f) {
+          f.classList.remove("open");
+          f.setAttribute("aria-pressed", "false");
+        });
+        opened = 0;
+        line.textContent = "";
+        again.hidden = true;
+      },
+    });
+    var opened = 0,
+      total = cfg.flowers;
+    for (var i = 0; i < total; i++) {
+      (function (i) {
+        var f = h("button", {
+          class: "fl",
+          type: "button",
+          "aria-label": "وردة",
+          "aria-pressed": "false",
+          style: "--d:" + i * 0.4 + "s",
+          html: flowerSvg(FLOWER_COLORS[i % FLOWER_COLORS.length]),
+        });
+        f.addEventListener("click", function () {
+          if (f.classList.contains("open")) return;
+          f.classList.add("open");
+          f.setAttribute("aria-pressed", "true");
+          opened++;
+          var r = f.getBoundingClientRect();
+          burst(r.left + r.width / 2, r.top + r.height * 0.35, 22);
+          tone(NOTES[i % NOTES.length], 0, 0.7, 0.07);
+          if (opened === total) {
+            line.textContent = cfg.bloomLine;
+            again.hidden = false;
+            chord();
+            setTimeout(function () {
+              burst(null, null, 130);
+            }, 300);
+          }
+        });
+        bq.appendChild(f);
+      })(i);
+    }
+    bs.appendChild(bq);
+    bs.appendChild(line);
+    bs.appendChild(again);
+    bs.appendChild(
+      h("button", {
+        class: "moreBtn",
+        type: "button",
+        text: "كمّلي ↓",
+        onclick: function () {
+          scrollToEl(letterSec);
+        },
+      }),
+    );
+    story.appendChild(bs);
+
+    /* letter */
+    letterSec = h("section", { class: "card letter" }, [
+      h("h2", { text: cfg.letterTitle }),
+      h("p", { text: cfg.letter.join("\n") }),
+    ]);
+    story.appendChild(letterSec);
+
+    /* reasons */
+    var reasons = cfg.reasons.filter(function (t) {
+      return String(t || "").trim();
+    });
+    if (reasons.length) {
+      var rs = h("section", { class: "sec" });
+      rs.appendChild(h("h2", { class: "secTitle", text: cfg.reasonsTitle }));
+      rs.appendChild(h("p", { class: "secSub", text: cfg.reasonsSub }));
+      var grid = h("div", { class: "reasons" });
+      reasons.forEach(function (t, i) {
+        var c = h(
+          "button",
+          { class: "rc", type: "button", "aria-pressed": "false" },
+          [
+            h("span", { class: "face front", "aria-hidden": "true" }, [
+              h("i", { text: "🌸" }),
+              h("b", { text: "سبب " + arDigits(i + 1) }),
+            ]),
+            h("span", { class: "face back", text: t }),
+          ],
+        );
+        c.addEventListener("click", function () {
+          var on = c.classList.toggle("flip");
+          c.setAttribute("aria-pressed", on ? "true" : "false");
+          if (on) {
+            var r = c.getBoundingClientRect();
+            burst(r.left + r.width / 2, r.top + r.height / 2, 10);
+            tone(NOTES[i % NOTES.length], 0, 0.5, 0.05);
+          }
+        });
+        grid.appendChild(c);
+      });
+      rs.appendChild(grid);
+      story.appendChild(rs);
+    }
+
+    /* photos */
+    if (cfg.photos.length) {
+      var ps = h("section", { class: "sec" });
+      ps.appendChild(h("h2", { class: "secTitle", text: cfg.photosTitle }));
+      var strip = h("div", {
+        class: "photos",
+        tabindex: "0",
+        "aria-label": "الصور",
+      });
+      cfg.photos.forEach(function (p, i) {
+        strip.appendChild(
+          h(
+            "div",
+            { class: "pol", style: "--r:" + ((i % 3) - 1) * 2.4 + "deg" },
+            [
+              h("img", {
+                src: p.src,
+                alt: p.caption || "",
+                loading: "lazy",
+                decoding: "async",
+              }),
+              h("p", { text: p.caption || "" }),
+            ],
+          ),
+        );
+      });
+      ps.appendChild(strip);
+      /* page is RTL: the left arrow shows the next photo, the right arrow the previous one */
+      function slide(dir) {
+        strip.scrollBy({
+          left: dir * (strip.clientWidth * 0.7),
+          behavior: "smooth",
+        });
+      }
+      strip.addEventListener("keydown", function (ev3) {
+        if (ev3.key === "ArrowLeft") slide(-1);
+        if (ev3.key === "ArrowRight") slide(1);
+      });
+      ps.appendChild(
+        h("div", { class: "arrows" }, [
+          h("button", {
+            type: "button",
+            "aria-label": "السابق",
+            text: "→",
+            onclick: function () {
+              slide(1);
+            },
+          }),
+          h("button", {
+            type: "button",
+            "aria-label": "التالي",
+            text: "←",
+            onclick: function () {
+              slide(-1);
+            },
+          }),
+        ]),
+      );
+      story.appendChild(ps);
+    }
+
+    /* countdown */
+    if (ev) {
+      var cs = h("section", { class: "sec" });
+      cs.appendChild(h("h2", { class: "secTitle", text: cfg.countTitle }));
+      var tiles = { d: h("b"), h: h("b"), m: h("b"), s: h("b") };
+      var tg = h("div", { class: "tiles" }, [
+        h("div", { class: "tile" }, [tiles.d, h("span", { text: "يوم" })]),
+        h("div", { class: "tile" }, [tiles.h, h("span", { text: "ساعة" })]),
+        h("div", { class: "tile" }, [tiles.m, h("span", { text: "دقيقة" })]),
+        h("div", { class: "tile" }, [tiles.s, h("span", { text: "ثانية" })]),
+      ]);
+      var todayEl = h("div", {
+        class: "today",
+        hidden: "",
+        text: cfg.todayLine,
+      });
+      cs.appendChild(tg);
+      cs.appendChild(todayEl);
+      story.appendChild(cs);
+      var tick = function () {
+        var now = new Date();
+        var isToday = now.getMonth() === ev.m && now.getDate() === ev.d;
+        todayEl.hidden = !isToday;
+        tg.hidden = isToday;
+        var diff = Math.max(
+          0,
+          Math.floor((nextEvent(ev, now).getTime() - now.getTime()) / 1000),
+        );
+        tiles.d.textContent = arDigits(Math.floor(diff / 86400));
+        tiles.h.textContent = arDigits(Math.floor((diff % 86400) / 3600));
+        tiles.m.textContent = arDigits(Math.floor((diff % 3600) / 60));
+        tiles.s.textContent = arDigits(diff % 60);
+      };
+      tick();
+      timer = setInterval(tick, 1000);
+    }
+
+    /* ending */
+    story.appendChild(h("p", { class: "finalLine", text: cfg.finalLine }));
+    if (cfg.replyEnabled) {
+      var ta = h("textarea", {
+        placeholder: "اكتبي اللي في قلبك...",
+        "aria-label": cfg.replyTitle,
+        maxlength: "2000",
+      });
+      var note = h("div", { class: "ok", role: "status" });
+      story.appendChild(
+        h("section", { class: "card reply" }, [
+          h("h3", { text: cfg.replyTitle }),
+          ta,
+          h("button", {
+            class: "moreBtn",
+            type: "button",
+            text: "ابعتي 💌",
+            onclick: function () {
+              var v = (ta.value || "").trim();
+              if (!v) return;
+              fetch("/api/replies", {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({ text: v }),
+              })
+                .then(function (r) {
+                  if (!r.ok) throw 0;
+                  ta.value = "";
+                  note.textContent = "اتبعتت ❤️";
+                })
+                .catch(function () {
+                  note.textContent = "حصل خطأ، جربي تاني";
+                });
+            },
+          }),
+          note,
+        ]),
+      );
+    }
+    story.appendChild(
+      h("button", {
+        class: "again",
+        type: "button",
+        text: "نقراها تاني ↑",
+        onclick: function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+      }),
+    );
+  }
+
+  /* ================= DASHBOARD ================= */
+  function mountDash(root, cfg) {
+    root.innerHTML = "";
+    var dash = h("div", { class: "dash" });
+    root.appendChild(dash);
+    dash.appendChild(
+      h("div", { class: "dashHead" }, [
+        h("h1", { text: "لوحة التحكم" }),
+        h("button", {
+          class: "btn ghost",
+          type: "button",
+          text: "خروج",
+          onclick: function () {
+            setSavedPw("");
+            location.hash = "";
+            location.reload();
+          },
+        }),
+      ]),
+    );
+    dash.appendChild(
+      h("p", {
+        class: "help",
+        text: 'عدّل اللي عايزه وبعدين دوس "حفظ" في آخر الصفحة. الرابط العادي هو الهدية.',
+      }),
+    );
+
+    function group(title, open) {
+      var d = h("details", open ? { open: "" } : {});
+      d.appendChild(h("summary", { text: title }));
+      dash.appendChild(d);
+      return d;
+    }
+    function field(parent, label, value, onInput, multi, type) {
+      var inp = h(
+        multi ? "textarea" : "input",
+        multi ? {} : { type: type || "text" },
+      );
+      inp.value = value || "";
+      inp.id = fid();
+      inp.addEventListener("input", function () {
+        onInput(inp.value);
+      });
+      parent.appendChild(h("label", { text: label, for: inp.id }));
+      parent.appendChild(inp);
+      return inp;
+    }
+    function listEditor(parent, arr, renderItem, addBtnText, makeNew) {
+      var box = h("div");
+      parent.appendChild(box);
+      function draw() {
+        box.innerHTML = "";
+        arr.forEach(function (it, idx) {
+          var row = h("div", { class: "item" });
+          renderItem(row, it, idx);
+          row.appendChild(
+            h("button", {
+              class: "rm",
+              type: "button",
+              text: "×",
+              "aria-label": "حذف",
+              onclick: function () {
+                arr.splice(idx, 1);
+                draw();
+              },
+            }),
+          );
+          box.appendChild(row);
+        });
+      }
+      draw();
+      if (addBtnText)
+        parent.appendChild(
+          h("button", {
+            class: "btn",
+            type: "button",
+            style: "margin-top:10px",
+            text: addBtnText,
+            onclick: function () {
+              arr.push(makeNew());
+              draw();
+            },
+          }),
+        );
+      return draw;
+    }
+    /* uploads one file at a time; a failed file does not stop the rest */
+    function uploader(parent, label, onUrl, multiple) {
+      var st = h("div", { class: "ok", role: "status" });
+      var fi = h("input", {
+        type: "file",
+        accept: "image/*",
+        style: "margin-top:10px",
+      });
+      if (multiple) fi.setAttribute("multiple", "");
+      fi.addEventListener("change", function () {
+        var files = Array.prototype.slice.call(fi.files || []);
+        var failed = [],
+          done = 0,
+          p = Promise.resolve();
+        files.forEach(function (f, i) {
+          p = p
+            .then(function () {
+              st.textContent =
+                "بيرفع " + (i + 1) + " من " + files.length + "...";
+              return uploadMedia(f)
+                .then(onUrl)
+                .then(function () {
+                  done++;
+                });
+            })
+            .catch(function (e) {
+              failed.push(
+                f.name + (e && e.message ? " (" + e.message + ")" : ""),
+              );
+            });
+        });
+        p.then(function () {
+          fi.value = "";
+          st.textContent = failed.length
+            ? "اترفع " +
+              done +
+              " من " +
+              files.length +
+              ". ماترفعش: " +
+              failed.join("، ")
+            : done
+              ? "اترفعت ✅"
+              : "";
+        });
+      });
+      fi.id = fid();
+      parent.appendChild(h("label", { text: label, for: fi.id }));
+      parent.appendChild(fi);
+      parent.appendChild(st);
+    }
+
+    var g1 = group("القفل والبداية", true);
+    field(g1, "السر (اللي هي هتكتبه)", cfg.secret, function (v) {
+      cfg.secret = v;
+    });
+    field(g1, "تلميحة السر", cfg.hint, function (v) {
+      cfg.hint = v;
+    });
+    field(g1, "العنوان (بالإنجليزي أحسن)", cfg.heroTitle, function (v) {
+      cfg.heroTitle = v;
+    });
+    field(g1, "الاسم", cfg.name, function (v) {
+      cfg.name = v;
+    });
+    field(g1, "السطر الصغير تحته", cfg.heroSub, function (v) {
+      cfg.heroSub = v;
+    });
+    var heroPrev = h("img", {
+      alt: "",
+      style:
+        "width:70px;height:70px;object-fit:cover;border-radius:50%;margin-top:8px",
+      hidden: "",
+    });
+    function showHero() {
+      if (cfg.heroPhoto) {
+        heroPrev.src = cfg.heroPhoto;
+        heroPrev.hidden = false;
+      } else heroPrev.hidden = true;
+    }
+    showHero();
+    uploader(g1, "صورة دايرية فوق (اختياري، بدل الورد)", function (u) {
+      cfg.heroPhoto = u;
+      showHero();
+    });
+    g1.appendChild(heroPrev);
+    g1.appendChild(
+      h("button", {
+        class: "btn ghost",
+        type: "button",
+        style: "margin-top:8px",
+        text: "شيل الصورة",
+        onclick: function () {
+          cfg.heroPhoto = "";
+          showHero();
+        },
+      }),
+    );
+
+    var g2 = group("الباقة (أول حاجة بعد القفل)");
+    field(g2, "عنوان القسم", cfg.bloomTitle, function (v) {
+      cfg.bloomTitle = v;
+    });
+    field(g2, "السطر تحت العنوان", cfg.bloomHint, function (v) {
+      cfg.bloomHint = v;
+    });
+    field(
+      g2,
+      "عدد الورد (من ٣ لـ ٧)",
+      cfg.flowers,
+      function (v) {
+        cfg.flowers = clampFlowers(v);
+      },
+      false,
+      "number",
+    );
+    field(
+      g2,
+      "الجملة اللي تظهر لما كل الورد يتفتح",
+      cfg.bloomLine,
+      function (v) {
+        cfg.bloomLine = v;
+      },
+    );
+
+    var g3 = group("رسالة الشكر");
+    field(g3, "عنوان الرسالة", cfg.letterTitle, function (v) {
+      cfg.letterTitle = v;
+    });
+    field(
+      g3,
+      "نص الرسالة",
+      cfg.letter.join("\n"),
+      function (v) {
+        cfg.letter = v.split("\n");
+      },
+      true,
+    );
+
+    var g4 = group("أسباب بحبك");
+    field(g4, "عنوان القسم", cfg.reasonsTitle, function (v) {
+      cfg.reasonsTitle = v;
+    });
+    field(g4, "السطر تحت العنوان", cfg.reasonsSub, function (v) {
+      cfg.reasonsSub = v;
+    });
+    g4.appendChild(
+      h("p", {
+        class: "help",
+        text: "كل سبب كارت بيتقلب. اكتب كل سبب في سطر.",
+      }),
+    );
+    listEditor(
+      g4,
+      cfg.reasons,
+      function (row, it, idx) {
+        var f = h("div", { class: "fields" });
+        var t = h("input", { type: "text", "aria-label": "السبب" });
+        t.value = it;
+        t.addEventListener("input", function () {
+          cfg.reasons[idx] = t.value;
+        });
+        f.appendChild(t);
+        row.appendChild(f);
+      },
+      "+ ضيف سبب",
+      function () {
+        return "";
+      },
+    );
+
+    var g5 = group("الصور والذكريات");
+    field(g5, "عنوان القسم", cfg.photosTitle, function (v) {
+      cfg.photosTitle = v;
+    });
+    var drawPh = listEditor(g5, cfg.photos, function (row, it) {
+      row.appendChild(h("img", { src: it.src, alt: "" }));
+      var f = h("div", { class: "fields" });
+      var c = h("input", {
+        type: "text",
+        placeholder: "الكلام تحت الصورة",
+        "aria-label": "الكلام تحت الصورة",
+      });
+      c.value = it.caption || "";
+      c.addEventListener("input", function () {
+        it.caption = c.value;
+      });
+      f.appendChild(c);
+      row.appendChild(f);
+    });
+    uploader(
+      g5,
+      "ضيف صور (ممكن أكتر من واحدة)",
+      function (u) {
+        cfg.photos.push({ id: uid(), src: u, caption: "" });
+        drawPh();
+      },
+      true,
+    );
+
+    var g6 = group("العداد (لحد عيد الأم الجاي)");
+    field(
+      g6,
+      "تاريخ عيد الأم (الشهر واليوم بس)",
+      cfg.eventDate,
+      function (v) {
+        cfg.eventDate = v;
+      },
+      false,
+      "date",
+    );
+    g6.appendChild(
+      h("p", {
+        class: "help",
+        text: "عيد الأم في الدول العربية ٢١ مارس. السنة مش فارقة.",
+      }),
+    );
+    field(g6, "العنوان", cfg.countTitle, function (v) {
+      cfg.countTitle = v;
+    });
+    field(g6, "الجملة يوم عيد الأم نفسه", cfg.todayLine, function (v) {
+      cfg.todayLine = v;
+    });
+
+    var g7 = group("الختام والرد");
+    field(g7, "الجملة الأخيرة", cfg.finalLine, function (v) {
+      cfg.finalLine = v;
+    });
+    var chk = h("input", { type: "checkbox", id: "replyOn" });
+    chk.checked = !!cfg.replyEnabled;
+    chk.addEventListener("change", function () {
+      cfg.replyEnabled = chk.checked;
+    });
+    g7.appendChild(h("label", {}, [chk, " إظهار مكان الرد"]));
+    field(g7, "عنوان مكان الرد", cfg.replyTitle, function (v) {
+      cfg.replyTitle = v;
+    });
+    var repliesBox = h("div");
+    g7.appendChild(repliesBox);
+    function loadReplies() {
+      fetch("/api/replies", { headers: { "x-password": savedPw() } })
+        .then(function (r) {
+          return r.json();
+        })
+        .then(function (j) {
+          repliesBox.innerHTML = "";
+          repliesBox.appendChild(
+            h("p", {
+              class: "help",
+              style: "font-weight:700;color:#5b4a52",
+              text: "الردود اللي جتلك",
+            }),
+          );
+          if (!(j.replies || []).length)
+            repliesBox.appendChild(
+              h("p", { class: "help", text: "لسه مفيش ردود." }),
+            );
+          (j.replies || []).forEach(function (rp) {
+            repliesBox.appendChild(
+              h("div", { class: "reply-item" }, [
+                h("div", { text: rp.text }),
+                h("small", { text: new Date(rp.at).toLocaleString("ar-EG") }),
+                h("button", {
+                  class: "rm",
+                  type: "button",
+                  text: "×",
+                  "aria-label": "حذف الرد",
+                  onclick: function () {
+                    fetch("/api/replies?id=" + encodeURIComponent(rp.id), {
+                      method: "DELETE",
+                      headers: { "x-password": savedPw() },
+                    }).then(loadReplies);
+                  },
+                }),
+              ]),
+            );
+          });
+        })
+        .catch(function () {});
+    }
+    loadReplies();
+
+    var g8 = group("كلمة مرور اللوحة");
+    var p1 = h("input", {
+      type: "password",
+      placeholder: "كلمة مرور جديدة (٦ حروف على الأقل)",
+      "aria-label": "كلمة مرور جديدة",
+    });
+    var pmsg = h("div", { class: "ok", role: "status" });
+    g8.appendChild(p1);
+    g8.appendChild(
+      h("button", {
+        class: "btn",
+        type: "button",
+        style: "margin-top:8px",
+        text: "تغيير",
+        onclick: function () {
+          fetch("/api/password", {
+            method: "POST",
+            headers: {
+              "content-type": "application/json",
+              "x-password": savedPw(),
+            },
+            body: JSON.stringify({ password: p1.value }),
+          })
+            .then(function (r) {
+              return r.json();
+            })
+            .then(function (j) {
+              if (j.ok) {
+                setSavedPw(p1.value);
+                pmsg.textContent = "اتغيرت ✅";
+                p1.value = "";
+              } else pmsg.textContent = pwError(j.error);
+            })
+            .catch(function () {
+              pmsg.textContent = "في مشكلة، جرب تاني";
+            });
+        },
+      }),
+    );
+    g8.appendChild(pmsg);
+
+    var msg = h("div", { class: "ok", role: "status" });
+    dash.appendChild(
+      h("button", {
+        class: "btn red save",
+        type: "button",
+        text: "حفظ كل التعديلات",
+        onclick: function () {
+          msg.textContent = "بيحفظ...";
+          cfg.letter = cfg.letter.length ? cfg.letter : [""];
+          saveCfg(cfg)
+            .then(function () {
+              msg.textContent = "اتحفظ ✅ افتح الرابط العادي وشوف";
+            })
+            .catch(function (e) {
+              msg.textContent = "خطأ: " + e.message;
+            });
+        },
+      }),
+    );
+    dash.appendChild(msg);
+  }
+
+  /* the server sends short English codes, show them in Arabic */
+  function pwError(code) {
+    code = String(code || "");
+    if (/too short/.test(code)) return "لازم ٦ حروف على الأقل";
+    if (/too long/.test(code)) return "كلمة المرور طويلة (١٢٨ حرف حد أقصى)";
+    if (/environment/.test(code)) return "كلمة المرور ثابتة من إعدادات Netlify";
+    if (/unauthorized|wrong/.test(code)) return "كلمة المرور غلط";
+    return "في مشكلة، جرب تاني";
+  }
+
+  /* ================= AUTH ================= */
+  function mountAuth(root, onOk) {
+    root.innerHTML = "";
+    fetch("/api/status")
+      .then(function (r) {
+        return r.json();
+      })
+      .then(function (st) {
+        var pw = h("input", {
+          type: "password",
+          placeholder: "كلمة المرور",
+          "aria-label": "كلمة المرور",
+          maxlength: "128",
+        });
+        var err = h("div", { class: "msg", role: "status" });
+        function enter() {
+          fetch(st.setup ? "/api/login" : "/api/setup", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ password: pw.value }),
+          })
+            .then(function (r) {
+              return r.json().then(function (j) {
+                return { ok: r.ok, j: j };
+              });
+            })
+            .then(function (res) {
+              if (!res.ok) {
+                err.textContent = pwError(res.j.error);
+                return;
+              }
+              setSavedPw(pw.value);
+              loadCfg()
+                .then(onOk)
+                .catch(function () {
+                  err.textContent = "تعذر تحميل الإعدادات";
+                });
+            })
+            .catch(function () {
+              err.textContent = "في مشكلة، جرب تاني";
+            });
+        }
+        pw.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter") enter();
+        });
+        root.appendChild(
+          h("div", { class: "card authCard dash" }, [
+            h("h1", {
+              text: st.setup
+                ? "دخول لوحة التحكم"
+                : "اعمل كلمة مرور للوحة التحكم",
+            }),
+            pw,
+            h("button", {
+              class: "btn red save",
+              type: "button",
+              text: st.setup ? "دخول" : "إنشاء",
+              onclick: enter,
+            }),
+            err,
+          ]),
+        );
+      })
+      .catch(function () {
+        root.appendChild(
+          h("div", {
+            class: "msg",
+            role: "status",
+            text: "مفيش اتصال. حدّث الصفحة.",
+          }),
+        );
+      });
+  }
+
+  /* ================= ROUTER ================= */
+  function route() {
+    var root = document.getElementById("app");
+    if (location.hash === "#dashboard") {
+      if (savedPw())
+        loadCfg()
+          .then(function (cfg) {
+            mountDash(root, cfg);
+          })
+          .catch(function () {
+            mountAuth(root, function (cfg) {
+              mountDash(root, cfg);
+            });
+          });
+      else
+        mountAuth(root, function (cfg) {
+          mountDash(root, cfg);
+        });
+    } else {
+      loadCfg().then(function (cfg) {
+        mountGift(root, cfg);
+      });
+    }
+  }
+  addEventListener("hashchange", route);
+  route();
+})();
+
+</script>
+  </body>
+</html>
